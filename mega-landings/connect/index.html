@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-p="connect" data-sheet="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIKODES Connect · Your own online store kit, €19.99 a month</title>
+<meta name="description" content="MIKODES Connect: your own online store kit for shops leaving their store platform. No cut of your sales, an AI support employee included. €19.99 a month.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 106'%3E%3Cpolygon points='0,37 46,0 92,37 0,105' fill='%23F1F0FA'/%3E%3Cpolygon points='94,37 140,0 186,37 94,105' fill='%23F1F0FA'/%3E%3Cpolygon points='188,39 257,105 188,105' fill='%2300B8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../_kit/mk.css">
+<link rel="stylesheet" href="../_kit/mk5.css">
+<link rel="stylesheet" href="../_kit/mk6.css">
+<link rel="stylesheet" href="../_kit/mk7.css?v=11">
+<link rel="stylesheet" href="ui.css?v=6">
+<style>
+.h-steps{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font:400 16px/1.3 var(--sans);color:var(--ink)}
+.h-steps li{display:flex;align-items:center;gap:9px}
+.h-steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--acc-rgb),.22);color:var(--acc);font:500 13px var(--sans)}
+@media(max-width:600px){.h-steps{flex-direction:column;gap:8px;font-size:15px}}
+/* ===== Connect v5 page CSS (kit: mk.css + mk5.css). Violet accent. ===== */
+.x-sheet .head,.x-band .head{margin-bottom:0}
+.x-h2,.h2,.h1{text-wrap:balance}
+.x-tile-tx{display:grid;gap:0}
+.x-t.half{grid-column:span 4}
+/* console additions */
+.x-ni[data-view]{cursor:pointer}
+.x-tabs.hide{visibility:hidden}
+.x-tr.th{pointer-events:none}
+.x-tbl{min-height:262px}
+.x-card.done{border-color:rgba(62,230,160,.35)}
+.x-card .res{margin-top:10px;font-size:12.5px;color:var(--ok);display:none}
+.x-card.done .res{display:block}
+.x-card.done .x-acts,.x-card.done .x-diff{display:none}
+.x-lg{margin-top:8px;display:grid;gap:5px;font:400 12.5px/1.45 var(--mono);color:var(--con-mute)}
+.x-lg div b{color:var(--acc);font-weight:500;margin-right:8px}
+.x-pill-k{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(var(--acc-rgb),.16);color:var(--acc);font-size:12px}
+/* chips in tiles */
+.x-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.x-chips span{padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--p-hair);font:500 13px var(--sans);color:var(--p-ink)}
+.x-chips span.v{background:rgba(var(--acc-rgb),.18);border-color:transparent;color:var(--acc-deep)}
+.x-t.k .x-chips span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:#F1F0FA}
+.x-av{display:flex}
+.x-av span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 15px var(--sans);color:#120a2c;border:3px solid #111214;margin-left:-8px}
+.x-av span:first-child{margin-left:0}
+.x-t.a .x-big2{font:600 clamp(30px,3vw,46px)/1.05 var(--sans);letter-spacing:-.04em;max-width:14em}
+/* band: phone storefront + order flow tile */
+.sfm{display:grid;gap:8px}
+.sfm .bag{height:76px;border-radius:12px;background:#E9D5B7;display:grid;place-items:center}
+.sfm .bag svg{width:56px;height:56px;fill:none;stroke:#1b1a22;stroke-width:3;stroke-linejoin:round}
+.sfm b{font:500 14px var(--sans)}
+.sfm .v{display:flex;gap:5px;flex-wrap:wrap}
+.sfm .v span{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.sfm .v span.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.sfm .btn2{height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:500 13px var(--sans)}
+/* ways + faq on paper */
+.x-t .btn{margin-top:auto;align-self:flex-start}
+.x-t .btn.line{border-color:rgba(14,15,13,.3)}
+.faq.two{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start;border-bottom:1px solid var(--hair)}
+.faq.two details{border-top:1px solid var(--hair)}
+.faq.two details:last-child{border-bottom:0}
+.faq.two .more{display:contents}
+.faq.two summary{padding:18px 0;font-size:clamp(18px,1.4vw,22px)}
+.faq.two summary::after{border-color:var(--p-hair);background:linear-gradient(var(--p-ink),var(--p-ink)) center/12px 1.5px no-repeat,linear-gradient(var(--p-ink),var(--p-ink)) center/1.5px 12px no-repeat}
+.faq.two .a{padding:0 20px 20px 0;font-size:16.5px;color:var(--p-mute)}
+.faq-btn{display:flex;justify-content:center;margin-top:22px}
+.end{min-height:0;padding:40px var(--pad) 100px;gap:20px}
+.end .h1{font-size:clamp(56px,8vw,112px)}
+.endlinks{font:400 15px var(--sans);color:var(--mute)}.endlinks a{text-decoration:underline;text-underline-offset:3px}
+
+.x-sheet.s2{margin-top:clamp(20px,3vw,40px)}
+.x-shot{margin-top:calc(-1*clamp(60px,6vw,90px))}
+.x-sheet.s2{padding:clamp(70px,8vw,110px) 0}
+.x-sheet:not(.s2){padding-bottom:clamp(40px,5vw,70px)}
+.faqh{margin-top:clamp(60px,7vw,100px)}
+@media (max-width:1060px){.x-t.half{grid-column:span 6}}
+@media (max-width:900px){
+  .faq.two{grid-template-columns:1fr}
+  .x-x.warm{min-height:200px}
+  .x-t.half{grid-column:1/-1}
+  .x-sheet{padding:70px 0}
+  .x-say{margin:60px auto}
+}
+@media (max-width:900px){
+  .x-x.hz,.x-iso-l,.x-t .x-trace,.x-con-aside .x-card:last-child{display:none}
+  .x-x.ic{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+  .x-x.ic p{display:none}
+  .x-x.ic .x-gi{width:44px;height:44px;flex:none}
+  .x-x.ic h3{margin:0}
+  .x-t.w.c8{min-height:0}
+  .x-iso{min-height:0}.x-iso-v{height:170px}
+  
+  .x-t{padding:20px}
+  .x-stat{min-height:110px;padding:18px}
+}
+/* v5.1: CONNECT is a long word; keep it clear of the phone */
+.x-x.win .x-chrome{font-size:clamp(52px,6.2vw,108px)}
+/* ---------- v7 (2026-12-08): the home's look. Light headings; graphite sheets when html[data-sheet=dark] ---------- */
+.x-t.a .x-big2{font-weight:300;letter-spacing:-.045em}
+html[data-sheet=dark] .x-t .btn.line{border-color:rgba(244,244,245,.4)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="kraft" x1="0" x2="1"><stop offset="0" stop-color="#a9784a"/><stop offset=".45" stop-color="#d8b07f"/><stop offset=".7" stop-color="#c79c6b"/><stop offset="1" stop-color="#94673d"/></linearGradient>
+<linearGradient id="mugG" x1="0" x2="1"><stop offset="0" stop-color="#7b62e6"/><stop offset=".4" stop-color="#b3a1ff"/><stop offset="1" stop-color="#5a40cf"/></linearGradient>
+<linearGradient id="papG" x1="0" x2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".5" stop-color="#fffdf7"/><stop offset="1" stop-color="#ddd4c1"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#6b4325"/><stop offset=".45" stop-color="#a8703f"/><stop offset="1" stop-color="#5a371d"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8d8f98"/><stop offset=".45" stop-color="#eef0f4"/><stop offset="1" stop-color="#7b7d86"/></linearGradient>
+<symbol id="bag" viewBox="0 0 60 80"><ellipse cx="30" cy="76.5" rx="19" ry="2.4" fill="#2b1c10" opacity=".22"/><path d="M15 15h30l2.6 60.5H12.4z" fill="url(#kraft)"/><path d="M15 15l3-8h24l3 8z" fill="#c49766"/><path d="M15 15h30v2.4H15z" fill="#7d5532" opacity=".45"/><path d="M18 7h24" stroke="#e8c79c" stroke-width="1"/><rect x="19" y="31" width="22" height="27" rx="2.2" fill="#1d1830"/><circle cx="30" cy="40.5" r="5.2" fill="none" stroke="#E9D5B7" stroke-width="1.1"/><path d="M27 41.5c1.6-3 4.4-3 6 0" fill="none" stroke="#E9D5B7" stroke-width="1"/><rect x="23" y="49.5" width="14" height="1.7" rx=".85" fill="#E9D5B7"/><rect x="25.5" y="53" width="9" height="1.2" rx=".6" fill="#E9D5B7" opacity=".55"/><path d="M21 17v57" stroke="#fff" stroke-opacity=".16" stroke-width="3"/><path d="M43 17l1.8 57" stroke="#000" stroke-opacity=".1" stroke-width="2"/></symbol>
+<symbol id="mug" viewBox="0 0 60 80"><ellipse cx="28" cy="70.5" rx="20" ry="2.6" fill="#1d1040" opacity=".22"/><path d="M42 38c8 0 9 13 0 15" fill="none" stroke="#6e55df" stroke-width="4.2"/><path d="M11 30h34v32c0 5-4 8.5-9 8.5H20c-5 0-9-3.5-9-8.5z" fill="url(#mugG)"/><ellipse cx="28" cy="30" rx="17" ry="3.6" fill="#cfc4ff"/><ellipse cx="28" cy="30.4" rx="14.6" ry="2.6" fill="#3a2412"/><path d="M17 34v28" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22c-2-3 2-5 0-8M31 22c-2-3 2-5 0-8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="filt" viewBox="0 0 60 80"><ellipse cx="30" cy="73.5" rx="22" ry="2.6" fill="#2b1c10" opacity=".2"/><path d="M8 40l9 33h26l9-33z" fill="#f4efe3"/><path d="M10 36l9 33h22l9-33z" fill="url(#papG)" stroke="#d6cbb4" stroke-width=".6"/><path d="M14 36l7.5 29M22 36l3.5 30M30 36v30M38 36l-3.5 30M46 36l-7.5 29" stroke="#d6cbb4" stroke-width=".55"/><rect x="18" y="20" width="24" height="15" rx="2" fill="#1d1830"/><rect x="22" y="25.5" width="16" height="1.6" rx=".8" fill="#E9D5B7"/><rect x="24.5" y="29" width="11" height="1.2" rx=".6" fill="#E9D5B7" opacity=".55"/></symbol>
+<symbol id="grd" viewBox="0 0 60 80"><ellipse cx="30" cy="75.5" rx="14" ry="2.2" fill="#2b1c10" opacity=".25"/><path d="M30 14V6h15" fill="none" stroke="url(#steel)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="46.5" cy="6" rx="3.2" ry="3.6" fill="url(#wood)"/><rect x="18" y="14" width="24" height="6" rx="2" fill="url(#steel)"/><rect x="19" y="20" width="22" height="24" fill="url(#steel)"/><rect x="18" y="44" width="24" height="31" rx="3" fill="url(#wood)"/><path d="M18 49h24M18 70h24" stroke="#3d2412" stroke-opacity=".45" stroke-width=".8"/><path d="M22 22v20M22 46v27" stroke="#fff" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="tumb" viewBox="0 0 60 80"><ellipse cx="30" cy="75.5" rx="13" ry="2" fill="#000" opacity=".22"/><rect x="19" y="8" width="22" height="7" rx="2.5" fill="#2a2a30"/><path d="M18 15h24l-2 59c0 1.2-1 2-2.2 2H22.2c-1.2 0-2.2-.8-2.2-2z" fill="#2f6b5d"/><path d="M18 15h24l-.4 9H18.4z" fill="#255a4e"/><path d="M23 26v46" stroke="#fff" stroke-opacity=".22" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="gift" viewBox="0 0 60 80"><ellipse cx="30" cy="74.5" rx="22" ry="2.4" fill="#000" opacity=".2"/><rect x="9" y="38" width="42" height="35" rx="2.5" fill="#e8604c"/><rect x="7" y="30" width="46" height="10" rx="2.5" fill="#f07b67"/><rect x="27" y="30" width="6" height="43" fill="#ffd9a0"/><path d="M30 30c-6-10-15-6-11-1 2 2 7 1.5 11 1zM30 30c6-10 15-6 11-1-2 2-7 1.5-11 1z" fill="none" stroke="#ffd9a0" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><i></i><b></b></div>
+<div class="thumb" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="logo" href="https://mikodes.com" data-cur="mikodes.com" aria-label="MIKODES home">MIKODES</a>
+  <nav class="nlinks" aria-label="Platforms">
+    <a href="../chain/index.html"><i style="background:var(--gold)"></i>Chain</a>
+    <a href="../connect/index.html" aria-current="page"><i style="background:var(--violet)"></i>Connect</a>
+    <a href="../agent/index.html"><i style="background:var(--cyan)"></i>Agent</a>
+  </nav>
+  <div class="nact">
+    <button class="nask" type="button" data-ask aria-expanded="false" aria-controls="ask">Ask</button>
+    <a class="ncta" href="pricing.html" data-roll>Get started</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== 1. DARK HERO ===== -->
+<section class="hero x-hero" id="top" aria-labelledby="h-hero">
+  <div class="hero-t">
+    <span class="x-op" aria-hidden="true">Connect</span>
+    <h1 class="h1" id="h-hero" data-split>Your own online store. No cut of your sales.</h1>
+    <p class="lead">Your shop on your own server, with an AI employee who answers customers 24/7. <b style="color:var(--ink);font-weight:500">€19.99 a month or €2,500 lifetime.</b></p>
+    <ol class="h-steps"><li><b>1</b>Buy</li><li><b>2</b>Download</li><li><b>3</b>Set up</li><li><b>4</b>Run</li></ol>
+    <div class="btns">
+      <a class="btn solid" href="pricing.html" data-roll><span class="t">Get started</span></a>
+      <a class="btn line" href="#product" data-roll><span class="t">See it working</span></a>
+    </div>
+    <p class="endlinks" style="margin:0"><a href="screens.html">See the screens</a> &middot; <a href="ai-employee.html">Meet Maya</a></p>
+  </div>
+  <div class="hero-a" aria-hidden="true">
+    <div id="shard-hero"></div>
+    <div class="fb-shard"><svg viewBox="-4 -4 100 113"><defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6A70"/><stop offset=".5" stop-color="#1C1C1F"/><stop offset="1" stop-color="#050506"/></linearGradient></defs><polygon points="0,37 46,0 92,37 0,105" fill="url(#fbg)" style="stroke:var(--acc);stroke-width:1.2;stroke-linejoin:round"/></svg></div>
+  </div>
+</section>
+
+<!-- ===== 2. THE SHARD SHATTERS INTO THE CONSOLE ===== -->
+  <div class="x-stage x-shot" id="product">
+    <div class="x-con" id="con" data-mock data-shatter>
+      <div class="x-con-bar"><span class="lg"><i></i>Shop Admin</span><span class="env">Sample data</span><span class="srch"></span><span class="me">YO</span></div>
+      <div class="x-con-body">
+        <aside class="x-con-side">
+          <h6>AI employee</h6>
+          <button class="x-ni on" type="button" data-view="helpers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Maya, support<em id="n-help">2</em></button>
+          <h6>Shop</h6>
+          <button class="x-ni" type="button" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10l2-8H7M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01"/></svg>Orders<em id="n-ord">12</em></button>
+          <button class="x-ni" type="button" data-view="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v10h16V9"/></svg>Products</button>
+          <button class="x-ni" type="button" data-view="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9zM3 7.5L12 12l9-4.5M12 12v9"/></svg>Stock<em>3</em></button>
+          <button class="x-ni" type="button" data-view="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>Customers</button>
+          <h6>Grow</h6>
+          <button class="x-ni" type="button" data-view="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l8 4V6L6 10H3zM18 9a4 4 0 0 1 0 6"/></svg>Marketing</button>
+        </aside>
+        <div class="x-con-main">
+          <div class="x-kpis">
+            <div class="x-kpi"><span>Orders today</span><b data-tick="28" data-tick-r="3">28</b><svg data-spark="4,6,5,7,6,9,8,11,10,13" viewBox="0 0 120 34"></svg></div>
+            <div class="x-kpi"><span>Sales today</span><b>&euro;1,284</b><svg data-spark="8,9,8,10,9,9,11,10,11,12" viewBox="0 0 120 34"></svg></div>
+            <div class="x-kpi"><span>Low stock</span><b>3</b><svg data-spark="3,4,3,5,4,4,3,4,3,3" viewBox="0 0 120 34" data-c="#FFC24D"></svg></div>
+          </div>
+          <div class="x-tabs" id="con-tabs" role="tablist"><button type="button" data-f="all" aria-selected="true">All</button><button type="button" data-f="wait" aria-selected="false">Needs you</button><button type="button" data-f="run" aria-selected="false">Moving</button><button type="button" data-f="ok" aria-selected="false">Done</button></div>
+          <div class="x-tbl" id="con-tbl" data-lines></div>
+        </div>
+        <aside class="x-con-aside">
+          <span class="x-k" style="color:var(--con-mute)">Waiting for you</span>
+          <div class="x-card" id="con-card" style="margin-top:10px">
+            <span class="x-k">Maya, support</span>
+            <h5>Refund €24 to Ana K.? Her parcel arrived damaged.</h5>
+            
+            <div class="x-diff" data-lines>
+              <div><span class="n">8</span>order #1040 · Mug set</div>
+              <div class="m"><span class="n">9</span>- refund: waiting</div>
+              <div class="p"><span class="n">9</span>+ refund: €24.00</div>
+            </div>
+            <div class="x-acts"><button class="x-b acc" type="button" data-approve>Approve</button><button class="x-b" type="button" data-decline>Decline</button></div>
+            <div class="res" id="con-res" role="status"></div>
+          </div>
+          </aside>
+      </div>
+      <div class="x-toast" id="con-toast" role="status">Approved.</div>
+    </div>
+    <div class="x-legend"><span>Simulated</span></div>
+  </div>
+
+
+<!-- ===== 2b. PAPER SHEET 1: stats, statement, bento, tell your Claude ===== -->
+<!-- ===== HOW IT WORKS ===== -->
+<section class="x-sheet fw-sec" id="flow" aria-labelledby="h-flow"><div class="x-wrap wide">
+  <div class="fw-h" data-r><h2 id="h-flow">How it works</h2><p>Buy, download, set up, run. No command line. The AI helper is with you at every step.</p></div>
+  <ol class="fw" id="fw">
+    <li><div class="fw-n"><b>1</b>Buy</div><p>Monthly or lifetime. Card or USDC.</p>
+      <div class="mw" aria-hidden="true"><div class="mw-b"><i></i><i></i><i></i><span>Checkout</span><em class="tag">Secure</em></div><div class="mw-c"><div class="k5-h"><span class="k5-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#F1F0FA"/><path d="M5 10.5 8 8l3 2.5-6 6zM12 10.5 15 8l3 2.5-6 6z" fill="#0E0E11"/><path d="M13.5 13.5l5 4.5h-5z" fill="#00B8FF"/></svg></span><span><b>MIKODES Connect</b><small>Your own online store</small></span></div><div class="by-pl"><div class="on"><i></i><span>Monthly<small>14-day refund</small></span><b>&euro;19.99<small>/mo</small></b></div><div><i></i><span>Lifetime<small>One installation, all updates</small></span><b>&euro;2,500</b></div></div><h6 class="k5-l">Pay with</h6><div class="by-pm"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg>Card</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.2c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3.1 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6"/></svg>USDC</span></div><span class="btn-m by-go">Pay &euro;19.99</span></div></div></li>
+    <li><div class="fw-n"><b>2</b>Download</div><p>Full source code and setup guides.</p>
+      <div class="mw" aria-hidden="true"><div class="mw-b"><i></i><i></i><i></i><span>Connect kit</span><em class="tag">v1.0.4</em></div><div class="mw-c"><div class="k5-h"><span class="k5-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#F1F0FA"/><path d="M5 10.5 8 8l3 2.5-6 6zM12 10.5 15 8l3 2.5-6 6z" fill="#0E0E11"/><path d="M13.5 13.5l5 4.5h-5z" fill="#00B8FF"/></svg></span><span><b>MIKODES Connect</b><small>Full source code &middot; setup guides</small></span></div><h6 class="k5-l">Core</h6><div class="k5-r"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></i><span>Storefront and checkout<small>Card and USDC</small></span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></i><span>Orders and stock<small>Physical, digital, dropship</small></span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></i><span>Maya, AI support<small>Answers 24/7</small></span></div></div><h6 class="k5-l">Libraries</h6><div class="k5-c"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg>Payments</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 3.1a4 4 0 0 1 0 7.8M22 21c0-3-1.8-5.6-4.5-6.6"/></svg>Customers</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>E-mail</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Social shops</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>E-invoicing</span></div><span class="btn-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download kit</span></div></div></li>
+    <li><div class="fw-n"><b>3</b>Set up with the guide</div><p>Step by step, no command line.</p>
+      <div class="mw" aria-hidden="true"><div class="mw-b"><i></i><i></i><i></i><span>Setup</span><em class="tag">3 of 4</em></div><div class="mw-c"><div class="wz"><div class="ok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><span>Download<small>connect-1.0.4.zip</small></span></div><div class="ok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><span>Connect server<small>Your server, online</small></span></div><div class="now"><i>3</i><span>Brand &amp; domain<small>in progress</small></span></div></div><div class="wz-f"><label>Shop name</label><div>Moss &amp; Tea</div><label>Domain</label><div class="dm"><span>shop.yourbrand.com</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></em></div><label>Colour</label><div class="sw"><i style="background:#6B4DF0" class="on"></i><i style="background:#1F3A2E"></i><i style="background:#E8604C"></i><i style="background:#2E8FB8"></i><i style="background:#17161F"></i></div></div><div class="wz"><div><i>4</i><span>Go live<small>one click</small></span></div></div><div class="pg2"><i></i></div><div class="pgl"><span>Step 3 of 4 &middot; no command line</span><span>62%</span></div></div></div></li>
+    <li><div class="fw-n"><b>4</b>Run it from your Dashboard</div><p>Updates, settings and health in one place. <a href="../dashboard/" style="color:var(--acc);text-decoration:underline;text-underline-offset:3px">See the Dashboard &rarr;</a></p>
+      <div class="mw" aria-hidden="true"><div class="mw-b"><i></i><i></i><i></i><span>MIKODES Dashboard</span></div><div class="dbd"><aside><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#F1F0FA"/><path d="M5 10.5 8 8l3 2.5-6 6zM12 10.5 15 8l3 2.5-6 6z" fill="#0E0E11"/><path d="M13.5 13.5l5 4.5h-5z" fill="#00B8FF"/></svg>MIKODES</b><a class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Overview</a><a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5"/></svg>Subscription</a><a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Updates<em>1</em></a><a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>Settings</a><a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Help</a></aside><main><div class="dc"><small>Server</small><span class="okd">Healthy</span><div class="upt5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="dc"><small>Subscription</small><b>Active &middot; renews monthly</b><span class="dcs">Next: 9 January</span></div><div class="dc up"><small>Update available</small><b>Connect 1.1</b><span class="dcs">Shipping options, 14 fixes</span><span class="btn-m">Update</span></div></main></div></div></li>
+  </ol>
+  <ul class="ai3" data-r><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></i><span><b>AI helper</b>In your Dashboard. Guides your setup.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8.5 9.5h7M8.5 12.5h4"/></svg></i><span><b>Claude</b>Optional. Changes your store when you ask.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1zM17 18c0 1.7-1.8 3-5 3"/></svg></i><span><b>Maya</b>Answers your customers, 24/7.</span></li></ul>
+  <div class="wyn" data-r><h3>What you need</h3><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></i><b>A server</b><span>Rent one for about &euro;5&ndash;15 a month. The setup guide walks you through it.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></i><b>A domain</b><span>Your shop&rsquo;s address, like yourbrand.com.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></i><b>Claude</b><span>Optional. Only to change things by asking.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><b>No coding</b><span>A guided setup, no command line.</span></li></ul></div>
+</div></section>
+<section class="x-sheet" aria-label="The product">
+  <div class="x-wrap">
+    <div class="x-head c" style="margin-bottom:30px"><h2 class="x-h2">Your first AI employee never sleeps</h2>
+      <p style="max-width:640px;margin:14px auto 0;font-size:18px;line-height:1.5">Maya answers customers 24/7. Anything with money waits for your yes.</p></div>
+  </div>
+  <div class="x-wrap" id="how">
+    <div class="x-split" data-tabs>
+      <div>
+        
+        <h2 class="x-h2">Change anything by asking Claude</h2>
+                <div class="btns" style="margin-top:24px;gap:8px" role="tablist" aria-label="Example requests">
+          <button class="btn line" type="button" data-tab="a" aria-selected="true" style="height:44px;padding:0 18px;font-size:15px">Add a loyalty discount</button>
+          <button class="btn line" type="button" data-tab="c" style="height:44px;padding:0 18px;font-size:15px">Add a coffee subscription</button>
+          <button class="btn line" type="button" data-tab="d" style="height:44px;padding:0 18px;font-size:15px">Switch to a light theme</button>
+        </div>
+        
+      </div>
+      <div class="x-code" data-mock>
+        <div class="x-code-h"><span class="dots"><i></i><i></i><i></i></span><span class="f">Result</span><span class="tag">Simulated</span></div>
+        <p class="x-res" data-pane="a">Repeat buyers now get 10% off, automatically.</p><p class="x-res" data-pane="c" hidden>Customers can now subscribe to coffee every two weeks.</p><p class="x-res" data-pane="d" hidden>Your shop now has a light theme.</p>
+        <details class="x-cd"><summary>See what Claude changed</summary>
+        <pre data-pane="a"><span class="c">// plugins</span><span>plugins: [</span><span class="p">+  loyalty({ repeatBuyers: <span class="k">true</span>, discountPct: <span class="s">10</span> }),</span><span>   reviews(),</span><span>]</span></pre>
+                <pre data-pane="c" hidden><span class="c">// plugins</span><span>plugins: [</span><span class="p">+  subscriptions({ intervals: [<span class="s">'every-2-weeks'</span>] }),</span><span>   reviews(),</span><span>]</span></pre>
+        <pre data-pane="d" hidden><span class="c">// storefront</span><span>storefront: {</span><span class="m">-  theme: <span class="s">'dark'</span>,</span><span class="p">+  theme: <span class="s">'light'</span>,</span><span>   name: <span class="s">'Your shop'</span>,</span><span>}</span></pre>
+        </details>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. ONE ORDER, FIVE STEPS: one order card through five mini screens ===== -->
+<section class="oj" id="order-flow" aria-labelledby="h-oj">
+  <div class="oj-pin">
+    <div class="x-wrap wide">
+      <div class="oj-h"><h2 id="h-oj">One order, five steps</h2><p>Order #1042, from checkout to thank-you. Nothing to do by hand. <span class="tag n">Sample</span></p></div>
+      <div class="oj-tr" id="oj">
+        <div class="oj-rail" aria-hidden="true"><span class="oj-ln"><i></i></span>
+          <span class="oj-chip"><svg viewBox="0 0 60 80" aria-hidden="true"><use href="#mug"/></svg>#1042</span>
+        </div>
+        <ol class="oj-g">
+          <li class="oj-s"><span class="oj-n"><i>1</i>Paid</span>
+            <div class="oj-c"><div class="oj-ch"><b>Order #1042</b><em class="ok">Paid</em></div>
+              <div class="oj-pr"><span class="oj-im"><svg viewBox="0 0 60 80" aria-hidden="true"><use href="#mug"/></svg></span><span><b>Mug set</b><small>Lilac &middot; &times;1</small></span><b class="nm">&euro;24.00</b></div>
+              <div class="oj-kv"><span>Customer</span><b>Ana K.</b></div>
+              <div class="oj-kv"><span>Paid by</span><b>Card</b></div>
+              <div class="oj-kv"><span>Time</span><b class="nm">10:42</b></div>
+            </div></li>
+          <li class="oj-s"><span class="oj-n"><i>2</i>Stock</span>
+            <div class="oj-c"><div class="oj-ch"><b>Mug set</b><em>Shelf C</em></div>
+              <div class="oj-big"><b class="nm">31</b><span>left</span><em>&minus;1</em></div>
+              <div class="oj-bar"><i style="width:62%"></i></div>
+              <div class="oj-kv"><span>Reorder at</span><b class="nm">10</b></div>
+              <div class="oj-kv"><span>Updated</span><b>just now</b></div>
+            </div></li>
+          <li class="oj-s"><span class="oj-n"><i>3</i>Label</span>
+            <div class="oj-c lt"><div class="oj-ch"><b>Parcel label</b><em>0.6 kg</em></div>
+              <div class="oj-lb"><div><small>From</small><b>Your shop</b></div><div><small>To</small><b>Ana K.</b><span>Vienna, AT</span></div></div>
+              <svg class="oj-bc" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0v30M5 0v30M9 0v30M10.5 0v30M14 0v30M18 0v30M20 0v30M24 0v30M27 0v30M28.5 0v30M33 0v30M36 0v30M39 0v30M41 0v30M45 0v30M48 0v30M49.5 0v30M54 0v30M57 0v30M60 0v30M63 0v30M64.5 0v30M69 0v30M72 0v30M74 0v30M78 0v30M81 0v30M82.5 0v30M87 0v30M90 0v30M92 0v30M96 0v30M99 0v30M100.5 0v30M105 0v30M108 0v30M111 0v30M113 0v30M117 0v30" stroke="#17161f" stroke-width="1.4"/></svg>
+              <div class="oj-tk nm">PKG 2207 1042 66</div>
+            </div></li>
+          <li class="oj-s"><span class="oj-n"><i>4</i>Customer</span>
+            <div class="oj-c"><div class="oj-cu"><span class="oj-av">AK</span><span><b>Ana K.</b><small>3 orders &middot; since March</small></span></div>
+              <div class="oj-tg"><span class="nw">+ Repeat buyer</span><span>Newsletter</span><span>Mugs</span></div>
+              <div class="oj-kv"><span>Last order</span><b class="nm">#1042</b></div>
+              <div class="oj-kv"><span>Language</span><b>German</b></div>
+            </div></li>
+          <li class="oj-s"><span class="oj-n"><i>5</i>Thank-you</span>
+            <div class="oj-c"><div class="oj-ch"><b>E-mail</b><em class="ok oj-sent">Sent</em></div>
+              <div class="oj-ml"><small>To Ana K.</small><b>Thanks for your order #1042</b><p>Your mug set is on its way. Track it any time from your account.</p><span class="oj-mb">Track my parcel</span></div>
+            </div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEHOLDER: invented customer projects, owner 2026-12-09, remove before launch -->
+<section class="x-sheet pg" id="customers" data-placeholder="invented-remove-before-launch" aria-label="Customer projects"><div class="x-wrap wide">
+  <div class="fw-h" data-r><h2>Customer projects</h2><p>Sample brands and data.</p></div>
+  <div class="cs-g"><article class="cs cs-a" data-r><div class="cs-st" style="--c1:#C9DBC2;--c2:#1F3A2E"><div class="bw" aria-hidden="true"><div class="bw-b"><span class="bw-d"><i></i><i></i><i></i></span><span class="bw-u"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>mossandtea.shop</span><span class="bw-x"></span></div><div class="bw-s mt"><div class="mt-n"><span class="mt-w"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3A2E"/><path d="M7 16c0-6 4-9 10-9 0 6-3 10-9 10M8 16l5-5" fill="none" stroke="#C9DBC2" stroke-width="1.6" stroke-linecap="round"/></svg><b>moss<i>&amp;</i>tea</b></span><span class="mt-l"><u>Teas</u><u>Teaware</u><u>Journal</u><u>About</u></span><span class="mt-r"><span class="mt-lang">EN<small>DE FR ES</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01"/></svg><em>2</em></span></div><div class="mt-h"><div><small>Spring harvest, 2026</small><h4>First flush,<br>picked in spring.</h4><p>Small-lot teas from family gardens, packed by hand and shipped worldwide.</p><span class="mt-bt">Shop the harvest</span><span class="mt-bt g">Brewing guide</span></div><div class="mt-art"><span class="mt-t1"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#1F3A2E"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#C66B3D"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#1F3A2E"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#1F3A2E" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></span><span class="mt-t2"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#C66B3D"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#1F3A2E"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#C66B3D"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#C66B3D" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></span><span class="mt-cup"><svg viewBox="0 0 80 50" aria-hidden="true"><ellipse cx="38" cy="46" rx="34" ry="3.4" fill="#000" opacity=".15"/><ellipse cx="38" cy="43" rx="30" ry="4.5" fill="#F4EFE4"/><path d="M60 22c9 0 9 12 0 12" fill="none" stroke="#F4EFE4" stroke-width="3"/><path d="M18 16h42l-4 22c-1 3-3 5-6 5H28c-3 0-5-2-6-5z" fill="#F4EFE4"/><ellipse cx="39" cy="16" rx="21" ry="3.6" fill="#B98B3A"/><path d="M33 9c-2-3 2-5 0-8M41 9c-2-3 2-5 0-8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></svg></span></div></div><div class="mt-sec"><b>Best this month</b><span>View all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div class="mt-g"><div class="mt-p"><div class="mt-im"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#1F3A2E"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#C66B3D"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#1F3A2E"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#1F3A2E" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></div><b>First Flush</b><span>50 g tin<em>&euro;14</em></span></div><div class="mt-p"><div class="mt-im"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#6E7F4F"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#1F3A2E"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#6E7F4F"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#6E7F4F" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></div><b>Mountain Oolong</b><span>50 g tin<em>&euro;18</em></span></div><div class="mt-p"><div class="mt-im"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#C66B3D"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#1F3A2E"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#C66B3D"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#C66B3D" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></div><b>Smoked Black</b><span>50 g tin<em>&euro;12</em></span></div><div class="mt-p"><div class="mt-im"><svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="2.4" fill="#000" opacity=".18"/><rect x="13" y="14" width="34" height="61" rx="3" fill="#B98B3A"/><rect x="12" y="10" width="36" height="9" rx="2.5" fill="#1F3A2E"/><rect x="17" y="34" width="26" height="24" rx="2" fill="#F4EFE4"/><path d="M30 39c-5 4-5 9 0 13 5-4 5-9 0-13z" fill="#B98B3A"/><rect x="21" y="54" width="18" height="1.4" rx=".7" fill="#B98B3A" opacity=".7"/><path d="M17 16v57" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></svg></div><b>Jasmine Pearls</b><span>50 g tin<em>&euro;21</em></span></div></div></div></div><div class="cs-pop" style="right:2%;bottom:4%;--b:#1F3A2E"><small>Language</small><div class="cs-lg"><span class="on">English</span><span>Deutsch</span><span>Fran&ccedil;ais</span><span>Espa&ntilde;ol</span></div></div></div><div class="cs-tx"><div class="cs-id"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1F3A2E"/><path d="M7 16c0-6 4-9 10-9 0 6-3 10-9 10M8 16l5-5" fill="none" stroke="#C9DBC2" stroke-width="1.6" stroke-linecap="round"/></svg><span class="mt-wm">moss<i>&amp;</i>tea</span></div><p>Loose-leaf tea from small gardens, shipped worldwide. Their own shop, in their own colours.</p><dl class="cs-meta"><div><dt>Industry</dt><dd>Tea and teaware</dd></div><div><dt>Platform</dt><dd>Connect</dd></div><div class="w"><dt>Asked Claude</dt><dd>&ldquo;Add a German, French and Spanish shop&rdquo;</dd></div><div><dt>Fact</dt><dd>4 languages</dd></div></dl></div></article><article class="cs cs-b" data-r><div class="cs-st" style="--c1:#F6C9B8;--c2:#1E2A4A"><div class="ph" aria-hidden="true"><div class="ph-b"><div class="s"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0zM3.5 7.1a6.4 6.4 0 0 1 9 0l1.4-1.4a8.4 8.4 0 0 0-11.8 0zM.7 4.3a10.4 10.4 0 0 1 14.6 0L16.7 2.9a12.4 12.4 0 0 0-17.4 0z"/></svg><svg class="bt" viewBox="0 0 27 13" aria-hidden="true"><rect x=".6" y=".6" width="22.8" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.1"/><rect x="2.4" y="2.4" width="17" height="8.2" rx="2"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" fill-opacity=".5"/></svg></span></div><div class="ik-t"><span class="ik-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></svg></span><span class="ik-w"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1E2A4A"/><path d="M12 4l5 7-5 9-5-9z" fill="#E8604C"/><path d="M12 11v9" stroke="#1E2A4A" stroke-width="1.2"/><circle cx="12" cy="11" r="1.4" fill="#1E2A4A"/></svg>inkleaf<i>.</i></span><span class="ik-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01"/></svg></span></div><div class="ik-art"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="62" cy="104" rx="46" ry="4" fill="#1E2A4A" opacity=".18"/><rect x="30" y="14" width="64" height="86" rx="4" fill="#E8604C" transform="rotate(-8 62 57)"/><g transform="rotate(4 60 56)"><rect x="24" y="10" width="68" height="90" rx="4" fill="#1E2A4A"/><rect x="24" y="10" width="7" height="90" fill="#16203a"/><rect x="40" y="30" width="40" height="22" rx="2" fill="#FBF6EE"/><text x="60" y="44" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" font-weight="600" fill="#1E2A4A">2027</text><rect x="44" y="60" width="32" height="1.6" rx=".8" fill="#FBF6EE" opacity=".6"/><rect x="84" y="10" width="3" height="40" fill="#E8604C"/></g><path d="M96 70l14-26 4 2-14 26-5 2z" fill="#F2B544"/><path d="M96 70l-1 4 5-2z" fill="#1E2A4A"/></svg><span class="ik-badge">New</span></div><div class="ik-tt"><small>Planners</small><h4>2027 Weekly Planner</h4><div class="ik-rt"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Sample</span></div></div><div class="ik-v"><span class="on"><b>Printed</b><small>A5, linen cover</small><em>&euro;24</em></span><span><b>Digital PDF</b><small>Print at home</small><em>&euro;9</em></span></div><div class="ik-cl"><i style="background:#1E2A4A" class="on"></i><i style="background:#E8604C"></i><i style="background:#8FA98B"></i><span>Ink navy</span></div><div class="ik-buy">Add to bag &middot; &euro;24</div></div></div><div class="cs-pop" style="left:2%;bottom:16%;--b:#E8604C"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instant download</small><b>planner-2027.pdf</b><span class="cs-m">48 pages &middot; A4 and Letter</span></div></div></div><div class="cs-tx"><div class="cs-id"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1E2A4A"/><path d="M12 4l5 7-5 9-5-9z" fill="#E8604C"/><path d="M12 11v9" stroke="#1E2A4A" stroke-width="1.2"/><circle cx="12" cy="11" r="1.4" fill="#1E2A4A"/></svg><span class="ik-wm">inkleaf<i>.</i></span></div><p>Stationery and planners, sold as paper or as a PDF.</p><dl class="cs-meta"><div><dt>Industry</dt><dd>Stationery</dd></div><div><dt>Platform</dt><dd>Connect</dd></div><div class="w"><dt>Asked Claude</dt><dd>&ldquo;Sell the planner as a PDF too&rdquo;</dd></div><div><dt>Fact</dt><dd>Physical and digital</dd></div></dl></div></article><article class="cs cs-c" data-r><div class="cs-st" style="--c1:#2E8FB8;--c2:#0F1A20"><div class="ph dk" aria-hidden="true"><div class="ph-b"><div class="s"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0zM3.5 7.1a6.4 6.4 0 0 1 9 0l1.4-1.4a8.4 8.4 0 0 0-11.8 0zM.7 4.3a10.4 10.4 0 0 1 14.6 0L16.7 2.9a12.4 12.4 0 0 0-17.4 0z"/></svg><svg class="bt" viewBox="0 0 27 13" aria-hidden="true"><rect x=".6" y=".6" width="22.8" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.1"/><rect x="2.4" y="2.4" width="17" height="8.2" rx="2"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" fill-opacity=".5"/></svg></span></div><div class="sl-t"><span class="sl-w"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#2E8FB8"/><path d="M4 14c2.5-2.5 5-2.5 8 0s5.5 2.5 8 0M4 9.5c2.5-2.5 5-2.5 8 0s5.5 2.5 8 0" fill="none" stroke="#E7DCC8" stroke-width="1.7" stroke-linecap="round"/></svg>SALTLINE</span><span class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01"/></svg></span></div><div class="sl-h"><small>Winter drop</small><h4>Built for<br>the cold coast.</h4><div class="sl-art"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="34" ry="3.5" fill="#000" opacity=".3"/><path d="M36 10l14 6 14-6 18 9 10 34-12 4-4-14v48H24V43l-4 14-12-4 10-34z" fill="#2E8FB8"/><path d="M36 10l14 6 14-6-3 10-11 5-11-5z" fill="#1f6f92"/><path d="M50 21v71" stroke="#E7DCC8" stroke-width="1.4" stroke-dasharray="2 2"/><rect x="30" y="56" width="13" height="10" rx="2" fill="#1f6f92"/><rect x="57" y="56" width="13" height="10" rx="2" fill="#1f6f92"/><path d="M28 30v58M72 30v58" stroke="#fff" stroke-opacity=".14" stroke-width="3"/></svg></div><span class="sl-pr">Harbour Shell &middot; &euro;129</span></div><div class="sl-sz"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div><div class="sl-sh"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg></i><span>Ships from our partner<small>Arrives in 3 to 5 days</small></span></div><div class="sl-sh"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></svg></i><span>Free returns<small>30 days, label in the box</small></span></div><div class="sl-buy">Add to cart</div></div></div><div class="cs-pop dk" style="right:1%;bottom:17%;--b:#2E8FB8"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Supplier order sent</small><b>#SL-2207 &middot; size M</b><span class="cs-m">Automatic, no stock to hold</span></div></div></div><div class="cs-tx"><div class="cs-id"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#2E8FB8"/><path d="M4 14c2.5-2.5 5-2.5 8 0s5.5 2.5 8 0M4 9.5c2.5-2.5 5-2.5 8 0s5.5 2.5 8 0" fill="none" stroke="#E7DCC8" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sl-wm">SALTLINE</span></div><p>Outdoor clothing, dropshipped from a partner. No warehouse.</p><dl class="cs-meta"><div><dt>Industry</dt><dd>Outdoor clothing</dd></div><div><dt>Platform</dt><dd>Connect</dd></div><div class="w"><dt>Asked Claude</dt><dd>&ldquo;Connect my supplier, I hold no stock&rdquo;</dd></div><div><dt>Fact</dt><dd>Dropship, no stock</dd></div></dl></div></article></div>
+</div></section>
+<!-- ===== 4. PAPER SHEET 2: helpers, two ways in, FAQ ===== -->
+<section class="x-sheet s2" aria-label="Questions">
+  <div class="x-wrap">
+
+
+    <div class="faqh" id="faq">
+      <div class="x-head c" style="margin-bottom:30px"><h2 class="x-h2">Questions</h2></div>
+      <div class="faq two">
+        <details><summary>What does it cost?</summary><div class="a">€19.99 a month or €2,500 Lifetime, and no cut of your sales. <a href="pricing.html">See pricing</a>. Your server and Claude are extra.</div></details>
+        <details><summary>Do I need to code?</summary><div class="a">No. Run everything from the admin, or ask Claude in plain words.</div></details>
+        <details><summary>What do I need?</summary><div class="a">Your own server with Docker. A Claude plan is only for making changes, another AI works too.</div></details>
+        <details><summary>Does it handle e-invoicing?</summary><div class="a">Yes, Peppol e-invoicing is a small add-on.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. END ===== -->
+<section class="end" id="contact" aria-labelledby="h-end">
+  <div id="shard-end" aria-hidden="true"></div>
+  <h2 class="h1" id="h-end" data-split>Your store. Your sales. Your AI employee.</h2>
+    <div class="btns" data-r style="justify-content:center">
+    <a class="btn solid" href="pricing.html" data-roll><span class="t">Get started</span></a>
+    <a class="btn line" href="#product" data-roll><span class="t">See it working</span></a>
+  </div>
+  <a class="mail" href="mailto:mikodes.team@gmail.com" data-r>mikodes.team@gmail.com</a>
+</section>
+</main>
+
+<!-- ===== footer: same as mikodes.com ===== -->
+<footer>
+  <div>
+    <div class="flogo"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg>MIKODES</div>
+    <p style="margin-top:16px;max-width:340px">A software studio by Michal Štrba. Source-code products and three platforms: your own wallet, store and AI.</p>
+  </div>
+  <div><h4>Also by MIKODES</h4><ul>
+    <li><a href="https://store.mikodes.com">MIKODES Store</a></li>
+    <li><a href="https://store.mikodes.com/p/superwallet/">SUPER WALLET</a></li>
+    <li><a href="https://store.mikodes.com/p/kestrel/">Kestrel</a></li>
+    <li><a href="https://store.mikodes.com/p/kinetica/">Kinetica</a></li>
+    <li><a href="https://codecanyon.net/user/mikodes/portfolio" target="_blank" rel="noopener">30+ more on CodeCanyon</a></li></ul></div>
+  <div><h4>Studio</h4><ul>
+    <li><a href="../chain/index.html">Chain</a></li>
+    <li><a href="../connect/index.html">Connect</a></li>
+    <li><a href="../connect/screens.html">Connect screens</a></li>
+    <li><a href="../connect/ai-employee.html">Connect AI employee</a></li>
+    <li><a href="../agent/index.html">Agent</a></li>
+    <li><a href="../dashboard/">MIKODES Dashboard</a></li>
+    <li><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></li>
+    <li><a href="https://mikodes.com/support">Support</a></li>
+    <li><a href="https://mikodes.com/terms">Terms</a></li>
+    <li><a href="https://mikodes.com/privacy">Privacy</a></li></ul></div>
+  <div class="legal"><span>© 2026 MIKODES</span><span>Claude and Claude Code are trademarks of Anthropic. MIKODES is not affiliated with Anthropic.</span></div>
+</footer>
+
+<!-- ===== dock, menu, ask ===== -->
+<nav class="dock" aria-label="Quick">
+  <a class="dk-i" href="#top" aria-label="Back to the top"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg></a>
+  <button class="dk-b" type="button" data-menu aria-expanded="false" aria-controls="mnav"><span class="mb"><i></i><i></i></span><span class="t">Menu</span></button>
+  <button class="dk-b" type="button" data-ask aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.4A8 8 0 1 1 21 12z"/></svg><span class="t">Ask</span></button>
+  <a class="dk-cta" href="pricing.html" data-roll><span class="t">Get started</span></a>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="#top">Connect</a>
+  <a href="#product">Demo</a>
+  <a href="#flow">How it works</a>
+  <a href="#how">Change anything by asking</a>
+  <a href="#order-flow">How an order flows</a>
+  <a href="#faq">Questions</a>
+  <a href="screens.html">Screens</a>
+  <a href="ai-employee.html">AI employee</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="install.html">Install guide</a>
+  <div class="sub"><a href="../chain/index.html">Chain</a><a href="../agent/index.html">Agent</a><a href="https://mikodes.com">mikodes.com</a><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></div>
+</div>
+<div class="ask" id="ask" role="dialog" aria-label="Ask Connect" data-mail="mikodes.team@gmail.com">
+  <div class="ask-h"><div><b>Ask Connect</b><small>Answers come only from this page.</small></div><button class="ask-x" type="button" aria-label="Close">✕</button></div>
+  <div class="ask-log" aria-live="polite"><div class="m r">Hi. Ask me anything about Connect, for example what it costs or what the AI employee does.</div></div>
+  <div class="ask-sg"></div>
+  <form class="ask-f"><label class="sr" for="ask-in">Your question</label><input id="ask-in" type="text" placeholder="Type a question" autocomplete="off"><button type="submit">Ask</button></form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../_kit/mk.js?v=11" defer></script>
+<script src="../_kit/m-assets.js" defer></script>
+<script src="screen.js" defer></script>
+<script src="../_kit/shard.js?v=9" defer></script>
+<script src="../_kit/mk5.js" defer></script>
+<script src="../_kit/mk6.js" defer></script>
+<script src="../_kit/mk8.js" defer></script>
+<script>
+/* ===== Connect v5 page JS: console views, helper card, order flow, helpers, FAQ. ===== */
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function whenVisible(el,on,off,th){
+  if(!('IntersectionObserver' in window)){on();return}
+  new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():off&&off()})},{threshold:th||.2}).observe(el);
+}
+
+/* ---------- console: views, filters, statuses that move on ---------- */
+var STAT={wait:'wait',run:'run',ok:'ok',bad:'bad'};
+var ORD=[
+ {a:'#1042',s:'Ana K.',b:'Beans ×2',c:'Stock updated',d:'2 min',st:0},
+ {a:'#1041',s:'Jonas B.',b:'Filter paper ×1',c:'Label created',d:'9 min',st:1},
+ {a:'#1040',s:'Mei L.',b:'Mug set ×3',c:'Customer tagged',d:'21 min',st:2},
+ {a:'#1039',s:'Tomás R.',b:'Beans ×1',c:'E-mail drafted',d:'1 h',st:3},
+ {a:'#1038',s:'Sofia P.',b:'Grinder ×1',c:'done',d:'2 h',st:3}
+];
+var OS=[['Paid','wait'],['Packed','run'],['Shipped','ok'],['Delivered','ok']];
+var VIEWS={
+ orders:{th:['Order','Items','Step','Placed','Status']},
+ products:{th:['Product','Variants','Stock','Updated','Status'],rows:[['Single-origin beans','3 variants','12 left','today','Live','ok'],['Filter paper','2 variants','7 left','today','Low','wait'],['Mug set','4 variants','31 left','2 d ago','Live','ok'],['Grinder','1 variant','0 left','3 d ago','Sold out','bad'],['Gift box','2 variants','9 left','5 d ago','Live','ok']]},
+ stock:{th:['Item','Shelf','Left','Reorder at','Status'],rows:[['Beans, 250 g','Shelf A','12','15','Low','wait'],['Filter paper','Shelf B','7','10','Low','wait'],['Mug set','Shelf C','31','10','OK','ok'],['Grinder','Shelf A','0','5','Sold out','bad'],['Gift box','Shelf D','9','4','OK','ok']]},
+ customers:{th:['Customer','Orders','Last order','Tag','Status'],rows:[['Ana K.','3','today','Repeat','Active','ok'],['Jonas B.','1','today','New','Active','run'],['Mei L.','2','21 min ago','Repeat','Active','ok'],['Tomás R.','1','1 h ago','New','Follow up','wait'],['Sofia P.','4','2 h ago','Wholesale','Active','ok']]},
+ marketing:{th:['Campaign','Trigger','Sent','Next','Status'],rows:[['Thank-you e-mail','After checkout','9','automatic','Active','ok'],['Cart reminder','Cart left','3','in 2 h','Running','run'],['Code LOYAL10','Third order','9','always on','Active','ok'],['Back in stock','Stock restored','0','when stock returns','Draft','wait']]},
+ helpers:{th:['Customer','Question','Maya did','Time','Status'],rows:[['Jonas B.','Where is my parcel?','Sent tracking link','00:12','Answered','ok'],['Ana K.','Parcel arrived damaged','Asked you to refund €24','00:30','Needs you','wait'],['Mei L.','Can I change my size?','Changed it, order not shipped','00:08','Answered','ok'],['Tomás R.','Can I get 20% off?','Asked you to approve a discount','00:20','Needs you','wait'],['Sofia P.','Do you ship abroad?','Replied from your shop info','00:05','Answered','ok']]}
+};
+var view='helpers',filt='all',tbl=$('#con-tbl');
+function row(cells,st,cls){
+  return '<div class="x-tr" data-s="'+cls+'"><span>'+esc(cells[0])+(cells[1]?'<small>'+esc(cells[1])+'</small>':'')+'</span><span>'+esc(cells[2])+'</span><span class="x-mono">'+esc(cells[3])+'</span><span>'+esc(cells[4])+'</span><span class="x-s '+cls+'">'+esc(st)+'</span></div>';
+}
+function render(){
+  var v=VIEWS[view],h='<div class="x-tr th">'+v.th.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>',n=0;
+  if(view==='orders'){
+    ORD.forEach(function(o){var s=OS[o.st];if(filt==='all'||filt===s[1]){n++;h+=row([o.a,o.s,o.b,o.c,o.d],s[0],s[1])}});
+  }else{
+    v.rows.forEach(function(r){if(filt==='all'||filt===r[5]){n++;
+      var c=view==='products'||view==='stock'||view==='customers'||view==='marketing'||view==='helpers'?r:r;
+      h+='<div class="x-tr" data-s="'+r[5]+'"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span><span class="x-mono">'+esc(r[2])+'</span><span>'+esc(r[3])+'</span><span class="x-s '+r[5]+'">'+esc(r[4])+'</span></div>'}});
+  }
+  if(!n)h+='<div class="x-tr"><span style="grid-column:1/-1;color:var(--con-mute)">Nothing here right now.</span></div>';
+  tbl.innerHTML=h;
+}
+render();
+$$('.x-ni[data-view]').forEach(function(b){b.addEventListener('click',function(){
+  view=b.dataset.view;filt='all';
+  $$('.x-ni[data-view]').forEach(function(x){x.classList.toggle('on',x===b)});
+  $$('#con-tabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.f==='all'?'true':'false')});
+  render();
+})});
+$$('#con-tabs button').forEach(function(b){b.addEventListener('click',function(){
+  filt=b.dataset.f;$$('#con-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});render();
+})});
+/* orders move on every few seconds (only while the console is on screen) */
+var oi=null;
+function advance(){
+  var c=ORD.filter(function(o){return o.st<3});if(!c.length){ORD.unshift({a:'#'+(1042+ORD.length),s:'New customer',b:'Beans ×1',c:'New order',d:'now',st:0});ORD.pop();}
+  else{var o=c[Math.floor(Math.random()*c.length)];o.st++;}
+  if(view==='orders')render();
+}
+if(!RM)whenVisible($('#con'),function(){if(!oi)oi=setInterval(advance,2600)},function(){clearInterval(oi);oi=null},.2);
+/* helper card */
+var card=$('#con-card'),toast=$('#con-toast'),tt,logEl=$('#con-log');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
+function logAdd(t){var d=document.createElement('div');d.innerHTML='<b>10:44</b>'+esc(t);logEl.appendChild(d);while(logEl.children.length>6)logEl.removeChild(logEl.firstChild)}
+function settle(msg,ev){card.classList.add('done');$('#con-res').textContent=msg;say(msg);if(logEl)logAdd(ev);var nh=$('#n-help');if(nh)nh.textContent='1';
+  VIEWS.helpers.rows[1][4]='Done';VIEWS.helpers.rows[1][5]='ok';if(view==='helpers')render()}
+$('[data-approve]',card).addEventListener('click',function(){settle('Approved. €24 refunded to Ana K.','helper.approve maya refund')});
+$('[data-decline]',card).addEventListener('click',function(){settle('Declined. Maya tells Ana politely.','helper.decline maya refund')});
+
+/* ---------- FAQ more ---------- */
+var fb=$('#faq-btn'),fm=$('#faq-more');
+if(fb&&fm)fb.addEventListener('click',function(){var open=fm.hidden;fm.hidden=!open;fb.setAttribute('aria-expanded',open);$('.t',fb).textContent=open?'Fewer questions':'More questions'});
+})();
+</script>
+<script>
+/* shards never show over the console: once the console is assembled, cut a hole in the 3D canvas exactly where it sits */
+(function(){var gl=document.getElementById('gl'),con=document.getElementById('con');if(!gl||!con)return;var q=0;
+function upd(){q=0;if(!con.classList.contains('on')){gl.style.clipPath='';return}
+var r=con.getBoundingClientRect(),w=innerWidth,h=innerHeight,p=3,a=r.left-p,b=r.top-p,c=r.right+p,d=r.bottom+p;
+gl.style.clipPath='polygon(evenodd,0 0,'+w+'px 0,'+w+'px '+h+'px,0 '+h+'px,0 0,'+a+'px '+b+'px,'+c+'px '+b+'px,'+c+'px '+d+'px,'+a+'px '+d+'px,'+a+'px '+b+'px)'}
+function sch(){if(!q)q=requestAnimationFrame(upd)}
+addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);
+new MutationObserver(sch).observe(con,{attributes:true,attributeFilter:['class']});sch();})();
+</script>
+<script>
+/* round 6: 4-step rail, one-order journey, approve moment (respects reduced motion) */
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function io(els,fn,margin){if(!('IntersectionObserver' in window)){els.forEach(fn);return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}})},{rootMargin:margin||'0px 0px -15% 0px'});els.forEach(function(e){o.observe(e)})}
+/* --- How it works: accent rail draws step 1 -> 4, each mini screen fades up as the line reaches it --- */
+var fw=q('#fw');
+if(fw){
+  var steps=qa(':scope>li',fw),wide=matchMedia('(min-width:1061px)'),ks=steps.slice(0,-1).map(function(li){var k=document.createElement('span');k.className='fw-k';k.setAttribute('aria-hidden','true');k.innerHTML='<i></i>';li.appendChild(k);return k.firstChild});
+  if(RM){fw.classList.add('all');steps.forEach(function(li){li.classList.add('in')})}
+  else{
+    fw.classList.add('js');
+    var tick=function(){
+      if(!wide.matches)return;
+      var r=fw.getBoundingClientRect(),vh=innerHeight,p=(vh*.88-r.top)/(vh*.5);p=Math.max(0,Math.min(1,p));
+      ks.forEach(function(k,i){k.style.transform='scaleX('+Math.max(0,Math.min(1,p*3-i))+')'});
+      steps.forEach(function(li,k){if(p>=k/3-.02)li.classList.add('in')});
+    };
+    addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+    io(steps,function(li){if(!wide.matches)li.classList.add('in')});
+    wide.addEventListener&&wide.addEventListener('change',function(){if(!wide.matches)steps.forEach(function(li){li.classList.add('in')});tick()});
+  }
+}
+/* --- One order, five steps: pinned on desktop, the order chip travels, each mini screen lights up --- */
+var oj=q('#order-flow');
+if(oj){
+  var ss=qa('.oj-s',oj),ln=q('.oj-ln i',oj),chip=q('.oj-chip',oj),big=matchMedia('(min-width:1061px)');
+  function set(f){
+    var a=Math.round(f*4);
+    ss.forEach(function(li,k){li.classList.toggle('on',k<=a);li.classList.toggle('now',k===a)});
+    ln.style.transform='scaleX('+f+')';chip.style.left=(10+f*80)+'%';
+    oj.classList.toggle('end',a===4);
+  }
+  if(RM){oj.classList.add('rm');set(1)}
+  else{
+    oj.classList.add('js');
+    var run=function(){
+      if(!big.matches)return;
+      var r=oj.getBoundingClientRect(),span=oj.offsetHeight-innerHeight,p=span>0?-r.top/span:0;
+      p=Math.max(0,Math.min(1,p));set(Math.max(0,Math.min(1,(p-.08)/.78)));
+    };
+    addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();
+    io(ss,function(li){if(!big.matches){li.classList.add('on');if(li===ss[4])oj.classList.add('end')}},'0px 0px -12% 0px');
+    big.addEventListener&&big.addEventListener('change',function(){if(!big.matches)ss.forEach(function(li){li.classList.add('on')});run()});
+  }
+}
+/* --- Approve moment: one soft pulse, then the request flips to Done (once per page view) --- */
+var con=q('#con'),card=q('#con-card');
+if(con&&card&&!RM){
+  var done=false,ap=q('[data-approve]',card);
+  var go=function(){if(done||card.classList.contains('done'))return;done=true;
+    setTimeout(function(){if(card.classList.contains('done'))return;ap.classList.add('pulse');
+      setTimeout(function(){if(!card.classList.contains('done'))ap.click()},1500)},1400)};
+  var chk=function(){if(con.classList.contains('on')){var r=con.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)go()}};
+  addEventListener('scroll',chk,{passive:true});new MutationObserver(chk).observe(con,{attributes:true,attributeFilter:['class']});
+}
+})();
+
+</script>
+<script>
+/* pop-out cards lift 150 ms after their device has entered (once; skipped for reduced motion) */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var ps=[].slice.call(document.querySelectorAll('.pop,.cs-pop'));if(!ps.length)return;document.documentElement.classList.add('pj');
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var p=e.target.__pop;setTimeout(function(){p.forEach(function(x){x.classList.add('up')})},800)})},{rootMargin:'0px 0px -12% 0px'});
+ps.forEach(function(p){var r=p.closest('figure,.cs,.tl')||p.parentElement;if(!r.__pop){r.__pop=[];o.observe(r)}r.__pop.push(p)});})();
+</script>
+</body>
+</html>

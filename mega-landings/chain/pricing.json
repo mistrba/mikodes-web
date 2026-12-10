@@ -1,0 +1,58 @@
+{
+  "currency": "EUR",
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "price": 19.99,
+      "period": "month",
+      "lead": "Cancel any time.",
+      "features": [
+        "Wallet, swaps, perpetual trading, payments",
+        "Your own swap and trading fees",
+        "Admin and updates"
+      ],
+      "cta": {
+        "label": "Choose Monthly",
+        "href": "mailto:mikodes.team@gmail.com?subject=Chain%20(Monthly)"
+      }
+    },
+    {
+      "id": "lifetime",
+      "name": "Lifetime",
+      "price": 2500,
+      "period": "once",
+      "featured": true,
+      "lead": "All future updates.",
+      "features": [
+        "Everything in Monthly",
+        "One installation, all updates"
+      ],
+      "cta": {
+        "label": "Choose Lifetime",
+        "href": "mailto:mikodes.team@gmail.com?subject=Chain%20(Lifetime)"
+      }
+    }
+  ],
+  "example": {
+    "title": "Example month",
+    "rows": [
+      [
+        "MIKODES Chain, Monthly",
+        "€19.99"
+      ],
+      [
+        "Claude plan (optional)",
+        "about €22"
+      ],
+      [
+        "Hosting",
+        "about €5–15"
+      ],
+      [
+        "Total",
+        "about €47–57"
+      ]
+    ]
+  }
+}

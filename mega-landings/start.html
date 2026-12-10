@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-p="chain" data-sheet="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIKODES · Getting started</title>
+<meta name="description" content="How to start with MIKODES Chain, Connect or Agent: what you need and four steps.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 106'%3E%3Cpolygon points='0,37 46,0 92,37 0,105' fill='%23F1F0FA'/%3E%3Cpolygon points='94,37 140,0 186,37 94,105' fill='%23F1F0FA'/%3E%3Cpolygon points='188,39 257,105 188,105' fill='%2300B8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_kit/mk.css">
+<link rel="stylesheet" href="_kit/mk5.css">
+<link rel="stylesheet" href="_kit/mk6.css">
+<link rel="stylesheet" href="_kit/mk7.css?v=11">
+<style>
+h1,h2,h3{text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nav::before{opacity:1}
+.nlinks{display:flex;gap:6px}
+.nlinks a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font:400 15px var(--sans);color:var(--mute);transition:color .3s,background .3s}
+.nlinks a:hover,.nlinks a[aria-current]{color:var(--ink);background:rgba(241,240,250,.07)}
+.nlinks i{width:7px;height:7px;border-radius:50%}
+.pg{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:clamp(120px,14vw,190px) var(--pad) clamp(70px,8vw,120px)}
+.pg h1{font:300 clamp(44px,6.4vw,104px)/1 var(--sans);letter-spacing:-.045em;margin:14px 0 20px}
+.pg .lead{max-width:30em}
+.pg h2{font:300 clamp(30px,3.4vw,52px)/1.08 var(--sans);letter-spacing:-.035em;margin:clamp(60px,7vw,100px) 0 20px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+h2+.cols,h2+.words{margin-top:0}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,34px);border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);transition:border-color .4s,translate .5s var(--out)}
+.card:hover{border-color:var(--c);translate:0 -4px}
+.card .k{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);color:var(--c)}
+.card .k i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.card h3{font:400 clamp(26px,2.4vw,36px)/1.1 var(--sans);letter-spacing:-.03em}
+.card p{font-size:17px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:14px;font:500 16px var(--sans);color:var(--c)}
+.fine{margin-top:clamp(28px,3.4vw,44px);padding:16px 20px;border-radius:16px;border:1px dashed rgba(241,240,250,.25);font-size:17px;color:var(--ink);max-width:40em}
+.note{margin-top:28px;padding:16px 20px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.08);font-size:17px;color:var(--ink);max-width:44em}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:20px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 15px var(--mono);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--acc-rgb),.6);color:var(--acc)}
+.steps strong{display:block;font:400 clamp(20px,1.8vw,26px)/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:17px}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.words div{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b)}
+.words b{display:block;font:400 clamp(22px,2vw,28px) var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.words p{font-size:17px;color:var(--mute)}
+@media (max-width:1000px){.words{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.nlinks{display:none}}
+@media (max-width:560px){.words{grid-template-columns:1fr}}
+.words.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.words.w3{grid-template-columns:1fr}}
+/* ---------- 4-step rail (round 6) ---------- */
+.rail{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4.4vw,56px);counter-reset:s}
+.rail::before,.rail::after{content:"";position:absolute;left:calc(12.5% - 8px);right:calc(12.5% - 8px);top:47px;height:1px;background:rgba(241,240,250,.14)}
+.rail::after{background:linear-gradient(90deg,var(--gold),var(--violet),var(--cyan));transform-origin:left;box-shadow:0 0 12px rgba(164,140,255,.6)}
+.rail li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 18px 24px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);counter-increment:s}
+.rail li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#121118;border:1px solid rgba(241,240,250,.3);font:500 17px var(--mono);color:var(--ink);box-shadow:0 0 0 6px rgba(10,10,12,.9)}
+.rail strong{font:400 clamp(20px,1.7vw,24px)/1.2 var(--sans);letter-spacing:-.02em}
+.rail span{font-size:16px;color:var(--mute);max-width:17em}
+.rail span a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.helper{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 22px;border-radius:20px;border:1px solid rgba(var(--acc-rgb),.35);background:linear-gradient(90deg,rgba(255,194,77,.08),rgba(164,140,255,.1),rgba(0,184,255,.08));font:400 clamp(18px,1.5vw,21px)/1.35 var(--sans);letter-spacing:-.01em}
+.helper svg{flex:none;width:26px;height:26px}
+@media (max-width:900px){
+  .rail{grid-template-columns:1fr;gap:12px}
+  .rail::before,.rail::after{left:43px;right:auto;top:40px;bottom:40px;width:1px;height:auto;background:rgba(241,240,250,.14)}
+  .rail::after{background:linear-gradient(180deg,var(--gold),var(--violet),var(--cyan));transform-origin:top}
+  .rail li{flex-direction:row;align-items:center;text-align:left;gap:18px;padding:18px 20px}
+  .rail li>div{display:flex;flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rail.go::after{animation:draw 1.4s var(--out) .2s both}
+  .rail.go li{animation:stIn .7s var(--out) both}
+  .rail.go li:nth-child(2){animation-delay:.25s}.rail.go li:nth-child(3){animation-delay:.5s}.rail.go li:nth-child(4){animation-delay:.75s}
+}
+@keyframes draw{from{transform:scaleX(0)}}
+@media (max-width:900px){@keyframes draw{from{transform:scaleY(0)}}}
+@keyframes stIn{from{opacity:0;translate:0 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="https://mikodes.com" aria-label="MIKODES home">MIKODES</a>
+  <nav class="nlinks" aria-label="Pages">
+    <a href="chain/index.html"><i style="background:var(--gold)"></i>Chain</a>
+    <a href="connect/index.html"><i style="background:var(--violet)"></i>Connect</a>
+    <a href="agent/index.html"><i style="background:var(--cyan)"></i>Agent</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="start.html" aria-current="page">Getting started</a>
+  </nav>
+  <div class="nact"><a class="ncta" href="pricing.html">Get started</a></div>
+</header>
+<main id="main">
+<div class="pg">
+
+<h1>Getting started</h1>
+<p class="lead">Four steps. You need a server and a domain. Claude is optional.</p>
+
+<ol class="rail" aria-label="How it works">
+  <li><div><strong>Buy</strong><span>Pick a plan on <a href="pricing.html">Pricing</a>.</span></div></li>
+  <li><div><strong>Download</strong><span>The full source code and the guide.</span></div></li>
+  <li><div><strong>Set up with the guide</strong><span>Step by step, no command line.</span></div></li>
+  <li><div><strong>Run it from your Dashboard</strong><span>Your platform, all in one place.</span></div></li>
+</ol>
+<p class="helper"><svg viewBox="0 0 24 24" fill="none" stroke="#F1F0FA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>The AI helper is with you at every step.</p>
+
+<h2>Install guides</h2>
+<div class="cols">
+  <a class="card" href="chain/install.html" style="--c:var(--gold)"><span class="k"><i></i>Chain</span><h3>Your own crypto wallet</h3><span class="go">Install guide →</span></a>
+  <a class="card" href="connect/install.html" style="--c:var(--violet)"><span class="k"><i></i>Connect</span><h3>Your own online store</h3><span class="go">Install guide →</span></a>
+  <a class="card" href="agent/install.html" style="--c:var(--cyan)"><span class="k"><i></i>Agent</span><h3>AI agents on your server</h3><span class="go">Install guide →</span></a>
+</div>
+<p class="fine">No command line needed. Works without Claude too; Claude is for changes.</p>
+<div class="btns" style="margin-top:32px"><a class="btn solid" href="pricing.html">See pricing</a><a class="btn line" href="mailto:mikodes.team@gmail.com">Write to us</a></div>
+</div>
+</main>
+<footer>
+  <div>
+    <div class="flogo"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg>MIKODES</div>
+    <p style="margin-top:16px;max-width:340px">A software studio by Michal Štrba. Source-code products and three platforms: your own wallet, store and AI.</p>
+  </div>
+  <div><h4>Also by MIKODES</h4><ul>
+    <li><a href="https://store.mikodes.com">MIKODES Store</a></li>
+    <li><a href="https://store.mikodes.com/p/superwallet/">SUPER WALLET</a></li>
+    <li><a href="https://store.mikodes.com/p/kestrel/">Kestrel</a></li>
+    <li><a href="https://store.mikodes.com/p/kinetica/">Kinetica</a></li>
+    <li><a href="https://codecanyon.net/user/mikodes/portfolio" target="_blank" rel="noopener">30+ more on CodeCanyon</a></li></ul></div>
+  <div><h4>Studio</h4><ul>
+    <li><a href="chain/index.html">Chain</a></li>
+    <li><a href="connect/index.html">Connect</a></li>
+    <li><a href="agent/index.html">Agent</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="start.html">Getting started</a></li>
+    <li><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></li>
+    <li><a href="https://mikodes.com/support">Support</a></li>
+    <li><a href="https://mikodes.com/terms">Terms</a></li>
+    <li><a href="https://mikodes.com/privacy">Privacy</a></li></ul></div>
+  <div class="legal"><span>© 2026 MIKODES</span><span>Claude and Claude Code are trademarks of Anthropic. MIKODES is not affiliated with Anthropic.</span></div>
+</footer>
+<nav class="dock" aria-label="Quick">
+  <a class="dk-i" href="https://mikodes.com" aria-label="MIKODES home"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg></a>
+  <button class="dk-b" type="button" data-menu aria-expanded="false" aria-controls="mnav"><span class="mb"><i></i><i></i></span><span class="t">Menu</span></button>
+  <a class="dk-cta" href="pricing.html" data-roll><span class="t">Get started</span></a>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="chain/index.html">Chain</a>
+  <a href="connect/index.html">Connect</a>
+  <a href="agent/index.html">Agent</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="start.html">Getting started</a>
+  <div class="sub"><a href="https://mikodes.com">mikodes.com</a><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></div>
+</div>
+<script src="_kit/mk.js?v=11" defer></script>
+<script>
+(function(){var r=document.querySelector('.rail');if(!r)return;
+if(!('IntersectionObserver' in window)){r.classList.add('go');return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){r.classList.add('go');io.disconnect()}})},{rootMargin:'0px 0px -15% 0px'});io.observe(r)})();
+</script>
+</body>
+</html>

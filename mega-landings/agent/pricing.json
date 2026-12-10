@@ -1,0 +1,58 @@
+{
+  "currency": "EUR",
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Per user",
+      "price": 9.99,
+      "period": "user",
+      "lead": "",
+      "features": [
+        "AI agents on your server",
+        "Chat, memory, approvals and audit log"
+      ],
+      "cta": {
+        "label": "Start per user",
+        "href": "mailto:mikodes.team@gmail.com?subject=Agent%20(Per%20user)"
+      }
+    },
+    {
+      "id": "company",
+      "name": "Company",
+      "price": null,
+      "period": "quote",
+      "featured": true,
+      "lead": "",
+      "features": [
+        "Everything in Per user",
+        "Volume price for large teams"
+      ],
+      "cta": {
+        "label": "Ask for a company price",
+        "href": "mailto:mikodes.team@gmail.com?subject=Agent%20(Company)"
+      }
+    }
+  ],
+  "example": {
+    "title": "10 users, one month",
+    "rows": [
+      [
+        "10 users × €9.99",
+        "€99.90"
+      ],
+      [
+        "Your own AI key",
+        "what you use, shown in the admin"
+      ],
+      [
+        "Your server",
+        "about €20–50"
+      ],
+      [
+        "Total before AI usage",
+        "about €120–150"
+      ]
+    ],
+    "note": ""
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-p="chain" data-sheet="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIKODES · Pricing</title>
+<meta name="description" content="Pricing for MIKODES Chain, Connect and Agent: wallet, store and AI agent platforms you own.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 106'%3E%3Cpolygon points='0,37 46,0 92,37 0,105' fill='%23F1F0FA'/%3E%3Cpolygon points='94,37 140,0 186,37 94,105' fill='%23F1F0FA'/%3E%3Cpolygon points='188,39 257,105 188,105' fill='%2300B8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_kit/mk.css">
+<link rel="stylesheet" href="_kit/mk5.css">
+<link rel="stylesheet" href="_kit/mk6.css">
+<link rel="stylesheet" href="_kit/mk7.css?v=11">
+<style>
+h1,h2,h3{text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nav::before{opacity:1}
+.nlinks{display:flex;gap:6px}
+.nlinks a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font:400 15px var(--sans);color:var(--mute);transition:color .3s,background .3s}
+.nlinks a:hover,.nlinks a[aria-current]{color:var(--ink);background:rgba(241,240,250,.07)}
+.nlinks i{width:7px;height:7px;border-radius:50%}
+.pg{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:clamp(120px,14vw,190px) var(--pad) clamp(70px,8vw,120px)}
+.pg h1{font:300 clamp(44px,6.4vw,104px)/1 var(--sans);letter-spacing:-.045em;margin:14px 0 20px}
+.pg .lead{max-width:30em}
+.pg h2{font:300 clamp(30px,3.4vw,52px)/1.08 var(--sans);letter-spacing:-.035em;margin:clamp(60px,7vw,100px) 0 20px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+h2+.cols,h2+.words{margin-top:0}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,34px);border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);transition:border-color .4s,translate .5s var(--out)}
+.card:hover{border-color:var(--c);translate:0 -4px}
+.card .k{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);color:var(--c)}
+.card .k i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.card h3{font:400 clamp(26px,2.4vw,36px)/1.1 var(--sans);letter-spacing:-.03em}
+.card p{font-size:17px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:14px;font:500 16px var(--sans);color:var(--c)}
+.fine{margin-top:clamp(28px,3.4vw,44px);padding:16px 20px;border-radius:16px;border:1px dashed rgba(241,240,250,.25);font-size:17px;color:var(--ink);max-width:40em}
+.note{margin-top:28px;padding:16px 20px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.08);font-size:17px;color:var(--ink);max-width:44em}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:20px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 15px var(--mono);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--acc-rgb),.6);color:var(--acc)}
+.steps strong{display:block;font:400 clamp(20px,1.8vw,26px)/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:17px}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.words div{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b)}
+.words b{display:block;font:400 clamp(22px,2vw,28px) var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.words p{font-size:17px;color:var(--mute)}
+@media (max-width:1000px){.words{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.nlinks{display:none}}
+@media (max-width:560px){.words{grid-template-columns:1fr}}
+.cmp{margin-top:clamp(28px,4vw,48px);display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 150px;gap:20px;align-items:center;padding:22px 26px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);transition:border-color .4s}
+.cr:not(.hd):hover{border-color:var(--c)}
+.cr.hd{background:none;border:0;padding:0 26px;font:500 14px var(--sans);color:var(--mute)}
+.cr .k{display:inline-flex;align-items:center;gap:10px;font:500 22px var(--sans);color:var(--c)}
+.cr .k i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cr .pn p{margin:6px 0 0;font-size:17px;color:var(--mute)}
+.cr .pp b{display:block;font:300 clamp(26px,2.6vw,36px)/1.1 var(--sans);letter-spacing:-.03em}
+.cr .pp small{font:400 14px var(--sans);color:var(--mute)}
+.cr .go{font:500 16px var(--sans);color:var(--c);white-space:nowrap;text-align:right}
+@media (max-width:760px){.cr.hd{display:none}.cr{grid-template-columns:1fr 1fr;gap:14px;padding:22px}.cr .pn,.cr .go{grid-column:1/-1}.cr .pp::before{content:attr(data-l);display:block;font:500 13px var(--sans);color:var(--mute);margin-bottom:4px}}
+/* ---------- plan cards (round 6) ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,4.4vw,60px);font-variant-numeric:tabular-nums}
+.pc{--c-rgb:255,194,77;position:relative;display:flex;flex-direction:column;border-radius:28px;background:var(--glass);border:1px solid var(--glass-b);overflow:hidden;transition:border-color .4s,translate .5s var(--out),box-shadow .5s}
+.pc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pc:hover{border-color:rgba(var(--c-rgb),.55);translate:0 -4px;box-shadow:0 40px 80px -30px rgba(var(--c-rgb),.25)}
+.pc.v{--c-rgb:164,140,255}.pc.cy{--c-rgb:0,184,255}
+.stage{position:relative;height:318px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,rgba(var(--c-rgb),.26),rgba(var(--c-rgb),.06) 45%,transparent 72%),linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-bottom:1px solid var(--glass-b)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,transparent,rgba(14,13,19,.9));pointer-events:none;z-index:3}
+/* phone */
+.ph{position:absolute;left:50%;top:34px;width:178px;height:372px;margin-left:-89px;border-radius:34px;padding:5px;background:linear-gradient(145deg,#4a4852,#1b1a20 40%,#3a3941 70%,#15141a);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.18)}
+.ph .sc{position:relative;height:100%;border-radius:29px;overflow:hidden;background:#0d0c12;font:400 11px/1.3 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.ph .isl{position:absolute;top:7px;left:50%;width:54px;height:16px;margin-left:-27px;border-radius:10px;background:#000;z-index:2}
+.ph .sb{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 0 20px;height:30px;font:600 10px var(--sans)}
+.ph .sb svg{width:34px;height:9px}
+.ph .bd{padding:6px 12px}
+.lbl{font:500 9.5px var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+/* chain screen */
+.bal{margin-top:4px;font:300 26px/1.1 var(--sans);letter-spacing:-.03em}
+.bal small{font:500 11px var(--sans);color:var(--dim);margin-left:4px}
+.dlt{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:500 10px var(--sans);color:var(--ok)}
+.spark{display:block;width:100%;height:26px;margin:6px 0 8px}
+.swp{border-radius:14px;background:#17161e;border:1px solid rgba(255,255,255,.07);padding:8px 9px;display:grid;gap:5px}
+.swp .r{display:flex;justify-content:space-between;align-items:center;border-radius:10px;background:#1f1e27;padding:5px 8px}
+.swp .r b{font:400 15px var(--sans);letter-spacing:-.02em}
+.tk{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 3px 3px;border-radius:99px;background:rgba(255,255,255,.07);font:500 10px var(--sans)}
+.tk i{width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#ffd77a,#e08a1e)}
+.tk i.b{background:linear-gradient(135deg,#7ee0c3,#2c8f9e)}
+.swp .ar{justify-self:center;width:20px;height:20px;margin:-11px 0;z-index:1;border-radius:7px;background:#2a2933;border:2px solid #17161e;display:grid;place-items:center}
+.swp .ar svg{width:10px;height:10px}
+.sbtn{margin-top:2px;height:28px;border-radius:9px;background:var(--c);color:#1a1200;display:grid;place-items:center;font:600 11px var(--sans)}
+/* connect screen */
+.shop{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 8px}
+.shop b{font:600 13px var(--sans);letter-spacing:.14em}
+.shop svg{width:14px;height:14px}
+.shero{height:52px;border-radius:12px;background:linear-gradient(120deg,#2b2350,#5b3f9a 55%,#c69df7);display:flex;align-items:flex-end;padding:8px;font:500 11px var(--sans)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pt .im{height:62px;border-radius:10px;position:relative;overflow:hidden}
+.pt .im::after{content:"";position:absolute;left:50%;bottom:9px;translate:-50% 0;border-radius:50%}
+.pt.a .im{background:linear-gradient(160deg,#efe7dc,#d8cbb9)}.pt.a .im::after{width:30px;height:38px;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#8c6a4f,#b88d68 50%,#7a5a42)}
+.pt.b .im{background:linear-gradient(160deg,#20243a,#3a3f63)}.pt.b .im::after{width:36px;height:36px;background:radial-gradient(circle at 35% 30%,#ffe7b8,#e8a849 60%,#a8651d)}
+.pt.c .im{background:linear-gradient(160deg,#dfeadf,#b9cfba)}.pt.c .im::after{width:22px;height:40px;border-radius:6px;background:linear-gradient(90deg,#2f5e48,#4d8a6c 50%,#2a5240)}
+.pt.d .im{background:linear-gradient(160deg,#f3dcdc,#e3b9bd)}.pt.d .im::after{width:40px;height:24px;border-radius:20px 20px 6px 6px;background:linear-gradient(90deg,#3c2a3c,#6b4a66 50%,#3c2a3c)}
+.pt p{margin:4px 0 0;font:500 10px var(--sans);color:var(--ink)}.pt span{font:400 10px var(--sans);color:var(--dim)}
+.toast{position:absolute;z-index:4;left:50%;top:150px;width:212px;margin-left:-106px;display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(28,26,38,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(var(--c-rgb),.35);box-shadow:0 24px 50px -12px rgba(0,0,0,.75),0 0 0 6px rgba(var(--c-rgb),.06);font:400 11px/1.3 var(--sans)}
+.toast .ic{width:30px;height:30px;border-radius:10px;background:rgba(var(--c-rgb),.2);display:grid;place-items:center}
+.toast .ic svg{width:16px;height:16px}
+.toast b{display:block;font:600 11.5px var(--sans)}.toast span{color:var(--dim)}
+.toast em{font:400 10px var(--sans);color:var(--dim);font-style:normal;align-self:start}
+/* agent stage */
+.chatbg{position:absolute;left:50%;top:30px;width:252px;margin-left:-126px;height:320px;border-radius:20px;background:#121119;border:1px solid rgba(255,255,255,.07);padding:14px;display:grid;gap:8px;align-content:start;opacity:.85}
+.msg{max-width:78%;padding:7px 10px;border-radius:12px;font:400 11px/1.35 var(--sans);color:var(--mute);background:#1c1b24}
+.msg.me{justify-self:end;background:rgba(var(--c-rgb),.16);color:var(--ink)}
+.cb-h{display:flex;align-items:center;gap:8px;font:600 11.5px var(--sans);padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.06)}
+.av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 9px var(--sans);color:#00131f;background:linear-gradient(135deg,#7FD6FF,#00B8FF)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:auto;box-shadow:0 0 8px var(--ok)}
+.apv{position:absolute;z-index:4;left:50%;top:150px;width:236px;margin-left:-118px;padding:13px;border-radius:18px;background:rgba(26,25,35,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(var(--c-rgb),.4);box-shadow:0 30px 60px -14px rgba(0,0,0,.8),0 0 0 6px rgba(var(--c-rgb),.06);font:400 11px/1.35 var(--sans)}
+.apv .t{display:flex;align-items:center;gap:7px;font:600 12.5px var(--sans);letter-spacing:-.01em}
+.apv .t svg{width:15px;height:15px}
+.apv .mt{margin:6px 0 10px;color:var(--dim)}
+.apv .row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--mute)}
+.apv .row b{font-weight:500;color:var(--ink)}
+.apv .act{display:grid;grid-template-columns:1fr 1.3fr;gap:7px;margin-top:9px}
+.apv .act span{height:28px;border-radius:9px;display:grid;place-items:center;font:600 11px var(--sans)}
+.apv .no{background:rgba(255,255,255,.07);color:var(--mute)}
+.apv .yes{position:relative;background:var(--c);color:#00131f;overflow:hidden}
+.apv .yes i{font-style:normal;grid-area:1/1}
+.apv .yes .d{opacity:0}
+/* body */
+.pb{display:flex;flex-direction:column;flex:1;padding:24px clamp(22px,2.2vw,30px) clamp(24px,2.4vw,30px)}
+.pb .k{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);color:var(--c)}
+.pb .k i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.pb h3{margin:8px 0 0;font:400 clamp(24px,2.1vw,30px)/1.15 var(--sans);letter-spacing:-.03em}
+.tg{display:inline-flex;margin-top:22px;padding:3px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b);align-self:flex-start}
+.tg button{height:32px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--mute);font:500 13px var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.tg button[aria-pressed=true]{background:rgba(var(--c-rgb),.18);color:var(--ink)}
+.tg-n{margin-top:22px;height:40px;display:flex;align-items:center;font:500 13px var(--sans);color:var(--mute)}
+.pr{margin-top:14px;min-height:96px}
+.pr b{display:block;font:300 clamp(46px,4.2vw,62px)/1 var(--sans);letter-spacing:-.045em}
+.pr small{display:block;margin-top:8px;font:400 15px var(--sans);color:var(--mute)}
+.pr [hidden]{display:none}
+.pc .cta{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:22px}
+.pc .cta .btn{width:100%;background:var(--c);color:#100c00}
+.pc.v .cta .btn{color:#140a32}.pc.cy .cta .btn{color:#00131f}
+.pc .cta .btn:hover{filter:brightness(1.08)}
+.pc .see{align-self:center;font:500 15px var(--sans);color:var(--mute);transition:color .3s}
+.pc .see:hover{color:var(--ink)}
+/* included strip */
+.inc{margin-top:18px;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:center;padding:16px 18px 16px 26px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-b)}
+.inc h3{font:500 15px var(--sans);color:var(--mute);margin-right:10px;white-space:nowrap}
+.inc div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.03);font:400 16px var(--sans)}
+.inc svg{flex:none;width:20px;height:20px;stroke:var(--ink);opacity:.85}
+.faqw{margin-top:clamp(60px,7vw,100px)}
+.faqw h2{margin-top:0}
+.faqw .faq{margin:0;max-width:980px}
+@media (max-width:1100px){.inc{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}.inc h3{grid-column:1/-1;margin:0 0 2px 4px}}
+@media (max-width:1000px){.plans{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:560px){.inc{grid-template-columns:1fr}}
+/* motion (base styles are the final state; kit disables animation on reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  .pc{animation:pcIn .8s var(--out) both}
+  .pc:nth-child(2){animation-delay:.08s}.pc:nth-child(3){animation-delay:.16s}
+  .ph,.chatbg{animation:devIn 1s var(--out) .15s both}
+  .toast{animation:popIn .7s var(--out) .9s both}
+  .apv{animation:popIn .7s var(--out) .55s both}
+  .apv .yes::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(var(--c-rgb),.7);animation:pulse 1.2s ease-out 1.5s 1}
+  .apv .yes .a{animation:fadeOut .3s ease 2.8s forwards}
+  .apv .yes .d{animation:fadeIn .3s ease 2.9s forwards}
+  .pr b{transition:opacity .25s}
+}
+@media (prefers-reduced-motion:reduce){.apv .yes .d{display:none}}
+@keyframes pcIn{from{opacity:0;translate:0 28px}}
+@keyframes devIn{from{opacity:0;translate:0 40px}}
+@keyframes popIn{from{opacity:0;translate:0 14px;scale:.94}}
+@keyframes pulse{to{box-shadow:0 0 0 14px rgba(var(--c-rgb),0)}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeIn{to{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="https://mikodes.com" aria-label="MIKODES home">MIKODES</a>
+  <nav class="nlinks" aria-label="Pages">
+    <a href="chain/index.html"><i style="background:var(--gold)"></i>Chain</a>
+    <a href="connect/index.html"><i style="background:var(--violet)"></i>Connect</a>
+    <a href="agent/index.html"><i style="background:var(--cyan)"></i>Agent</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="start.html">Getting started</a>
+  </nav>
+  <div class="nact"><a class="ncta" href="start.html">Get started</a></div>
+</header>
+<main id="main">
+<div class="pg">
+
+<h1>Pricing</h1>
+<p class="lead">Source code you own. You run it on your server.</p>
+
+<div class="plans">
+  <!-- Chain -->
+  <article class="pc" style="--c:var(--gold)" aria-labelledby="pc-chain">
+    <div class="stage" aria-hidden="true">
+      <div class="ph"><div class="sc"><span class="isl"></span>
+        <div class="sb"><span>9:41</span><svg viewBox="0 0 34 9" fill="#F1F0FA"><rect x="0" y="5" width="2.4" height="4" rx=".6"/><rect x="3.6" y="3.5" width="2.4" height="5.5" rx=".6"/><rect x="7.2" y="2" width="2.4" height="7" rx=".6"/><rect x="10.8" y="0" width="2.4" height="9" rx=".6"/><rect x="18" y=".5" width="13" height="8" rx="2.2" fill="none" stroke="#F1F0FA" stroke-opacity=".5"/><rect x="19.5" y="2" width="8.5" height="5" rx="1.2"/><rect x="32" y="3" width="1.4" height="3" rx=".6" fill-opacity=".5"/></svg></div>
+        <div class="bd">
+          <div class="lbl">Balance</div>
+          <div class="bal">1,284.20<small>NOVA</small></div>
+          <div class="dlt"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 1l3 4H1z" fill="currentColor"/></svg>2.4% today</div>
+          <svg class="spark" viewBox="0 0 150 34" preserveAspectRatio="none"><defs><linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D" stop-opacity=".35"/><stop offset="1" stop-color="#FFC24D" stop-opacity="0"/></linearGradient></defs><path d="M0 26 C14 24 20 28 32 22 S52 12 64 16 86 24 98 14 120 6 132 9 146 4 150 3 L150 34 L0 34Z" fill="url(#gch)"/><path d="M0 26 C14 24 20 28 32 22 S52 12 64 16 86 24 98 14 120 6 132 9 146 4 150 3" fill="none" stroke="#FFC24D" stroke-width="1.5"/><circle cx="150" cy="3" r="2.5" fill="#FFC24D"/></svg>
+          <div class="swp">
+            <div class="lbl">Swap</div>
+            <div class="r"><b>50.00</b><span class="tk"><i></i>NOVA</span></div>
+            <span class="ar"><svg viewBox="0 0 10 10" fill="none" stroke="#F1F0FA" stroke-width="1.5" stroke-linecap="round"><path d="M5 1.5v7M2 5.5l3 3 3-3"/></svg></span>
+            <div class="r"><b>412.6</b><span class="tk"><i class="b"></i>LUMA</span></div>
+            <div class="sbtn">Swap</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="pb">
+      <span class="k"><i></i>Chain</span>
+      <h3 id="pc-chain">Your own crypto wallet</h3>
+      <div class="tg" role="group" aria-label="Chain billing"><button type="button" data-b="m" aria-pressed="true">Monthly</button><button type="button" data-b="l" aria-pressed="false">Lifetime</button></div>
+      <div class="pr" aria-live="polite"><div data-v="m"><b>€19.99</b><small>a month</small></div><div data-v="l" hidden><b>€2,500</b><small>once, lifetime</small></div></div>
+      <div class="cta"><a class="btn" href="chain/pricing.html">Get Chain</a><a class="see" href="chain/index.html">See it working →</a></div>
+    </div>
+  </article>
+
+  <!-- Connect -->
+  <article class="pc v" style="--c:var(--violet)" aria-labelledby="pc-connect">
+    <div class="stage" aria-hidden="true">
+      <div class="ph"><div class="sc"><span class="isl"></span>
+        <div class="sb"><span>9:41</span><svg viewBox="0 0 34 9" fill="#F1F0FA"><rect x="0" y="5" width="2.4" height="4" rx=".6"/><rect x="3.6" y="3.5" width="2.4" height="5.5" rx=".6"/><rect x="7.2" y="2" width="2.4" height="7" rx=".6"/><rect x="10.8" y="0" width="2.4" height="9" rx=".6"/><rect x="18" y=".5" width="13" height="8" rx="2.2" fill="none" stroke="#F1F0FA" stroke-opacity=".5"/><rect x="19.5" y="2" width="8.5" height="5" rx="1.2"/><rect x="32" y="3" width="1.4" height="3" rx=".6" fill-opacity=".5"/></svg></div>
+        <div class="bd">
+          <div class="shop"><svg viewBox="0 0 16 16" fill="none" stroke="#F1F0FA" stroke-width="1.5" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h8"/></svg><b>NORDE</b><svg viewBox="0 0 16 16" fill="none" stroke="#F1F0FA" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5h10l-1 9H4z"/><path d="M6 5V4a2 2 0 0 1 4 0v1"/></svg></div>
+          <div class="shero">New season</div>
+          <div class="grid2">
+            <div class="pt a"><div class="im"></div><p>Clay vase</p><span>€48</span></div>
+            <div class="pt b"><div class="im"></div><p>Glow lamp</p><span>€64</span></div>
+            <div class="pt c"><div class="im"></div><p>Herb oil</p><span>€22</span></div>
+            <div class="pt d"><div class="im"></div><p>Wool cap</p><span>€35</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="toast"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="#A48CFF" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5h10l-1 9H4z"/><path d="M6 5V4a2 2 0 0 1 4 0v1"/></svg></span><div><b>New order #1042</b><span>2 items · Paid</span></div><em>now</em></div>
+    </div>
+    <div class="pb">
+      <span class="k"><i></i>Connect</span>
+      <h3 id="pc-connect">Your own online store</h3>
+      <div class="tg" role="group" aria-label="Connect billing"><button type="button" data-b="m" aria-pressed="true">Monthly</button><button type="button" data-b="l" aria-pressed="false">Lifetime</button></div>
+      <div class="pr" aria-live="polite"><div data-v="m"><b>€19.99</b><small>a month</small></div><div data-v="l" hidden><b>€2,500</b><small>once, lifetime</small></div></div>
+      <div class="cta"><a class="btn" href="connect/pricing.html">Get Connect</a><a class="see" href="connect/index.html">See it working →</a></div>
+    </div>
+  </article>
+
+  <!-- Agent -->
+  <article class="pc cy" style="--c:var(--cyan)" aria-labelledby="pc-agent">
+    <div class="stage" aria-hidden="true">
+      <div class="chatbg">
+        <div class="cb-h"><span class="av">SA</span>Support agent<span class="dot"></span></div>
+        <div class="msg">The parcel arrived broken. Can I get my money back?</div>
+        <div class="msg me">Sorry about that. I have asked for a full refund for you.</div>
+        <div class="msg">Thank you!</div>
+      </div>
+      <div class="apv">
+        <div class="t"><svg viewBox="0 0 16 16" fill="none" stroke="#00B8FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5.5 2v4c0 3.4-2.4 6-5.5 7-3.1-1-5.5-3.6-5.5-7v-4z"/><path d="M8 5v3.2M8 10.6v.1"/></svg>Refund over limit</div>
+        <div class="mt">Support agent asks · order #2291</div>
+        <div class="row"><span>Refund</span><b>€180.00</b></div>
+        <div class="row"><span>Agent limit</span><b>€100.00</b></div>
+        <div class="act"><span class="no">Decline</span><span class="yes"><i class="a">Approve</i><i class="d">Done ✓</i></span></div>
+      </div>
+    </div>
+    <div class="pb">
+      <span class="k"><i></i>Agent</span>
+      <h3 id="pc-agent">AI agents on your server</h3>
+      <div class="tg-n">Per user, billed monthly</div>
+      <div class="pr"><b>€9.99</b><small>per user a month · Company price on request</small></div>
+      <div class="cta"><a class="btn" href="agent/pricing.html">Get Agent</a><a class="see" href="agent/index.html">See it working →</a></div>
+    </div>
+  </article>
+</div>
+
+<div class="inc">
+  <h3>Every plan includes</h3>
+  <div><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4M11 4l-2 12"/></svg>Full source code</div>
+  <div><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3"/><path d="M16 3.5v3.2h-3.2"/></svg>Updates</div>
+  <div><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 7.5h15M7 11h6M7 13.5h3.5"/></svg>MIKODES Dashboard</div>
+  <div><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/><path d="M15.5 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>AI helper</div>
+</div>
+
+<p class="fine">Every plan: full source code, updates, the MIKODES Dashboard and the AI helper. Plus hosting (about €5–15 a month). Claude is optional. Agent also needs your own AI key. No trial, free live demo. 14-day refund on monthly plans. Card or USDC.</p>
+
+<section class="faqw" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions</h2>
+<div class="faq">
+  <details><summary>What do I get?</summary><div class="a">The full source code and setup guides. You run it on your own server.</div></details>
+  <details><summary>What else do I pay?</summary><div class="a">Your server and a domain. A Claude plan only if you want to change things by asking. Agent also needs your own AI key.</div></details>
+  <details><summary>Is there a free trial?</summary><div class="a">No trial, but every platform has a free live demo. Monthly plans have a 14-day refund.</div></details>
+  <details><summary>What if I stop paying?</summary><div class="a">A monthly plan switches off after the paid month. Your data stays yours.</div></details>
+</div>
+</section>
+
+<div class="btns" style="margin-top:40px"><a class="btn solid" href="start.html">Get started</a><a class="btn line" href="mailto:mikodes.team@gmail.com">Write to us</a></div>
+</div>
+</main>
+<footer>
+  <div>
+    <div class="flogo"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg>MIKODES</div>
+    <p style="margin-top:16px;max-width:340px">A software studio by Michal Štrba. Source-code products and three platforms: your own wallet, store and AI.</p>
+  </div>
+  <div><h4>Also by MIKODES</h4><ul>
+    <li><a href="https://store.mikodes.com">MIKODES Store</a></li>
+    <li><a href="https://store.mikodes.com/p/superwallet/">SUPER WALLET</a></li>
+    <li><a href="https://store.mikodes.com/p/kestrel/">Kestrel</a></li>
+    <li><a href="https://store.mikodes.com/p/kinetica/">Kinetica</a></li>
+    <li><a href="https://codecanyon.net/user/mikodes/portfolio" target="_blank" rel="noopener">30+ more on CodeCanyon</a></li></ul></div>
+  <div><h4>Studio</h4><ul>
+    <li><a href="chain/index.html">Chain</a></li>
+    <li><a href="connect/index.html">Connect</a></li>
+    <li><a href="agent/index.html">Agent</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="start.html">Getting started</a></li>
+    <li><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></li>
+    <li><a href="https://mikodes.com/support">Support</a></li>
+    <li><a href="https://mikodes.com/terms">Terms</a></li>
+    <li><a href="https://mikodes.com/privacy">Privacy</a></li></ul></div>
+  <div class="legal"><span>© 2026 MIKODES</span><span>Claude and Claude Code are trademarks of Anthropic. MIKODES is not affiliated with Anthropic.</span></div>
+</footer>
+<nav class="dock" aria-label="Quick">
+  <a class="dk-i" href="https://mikodes.com" aria-label="MIKODES home"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg></a>
+  <button class="dk-b" type="button" data-menu aria-expanded="false" aria-controls="mnav"><span class="mb"><i></i><i></i></span><span class="t">Menu</span></button>
+  <a class="dk-cta" href="start.html" data-roll><span class="t">Get started</span></a>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="chain/index.html">Chain</a>
+  <a href="connect/index.html">Connect</a>
+  <a href="agent/index.html">Agent</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="start.html">Getting started</a>
+  <div class="sub"><a href="https://mikodes.com">mikodes.com</a><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></div>
+</div>
+<script src="_kit/mk.js?v=11" defer></script>
+<script>
+document.querySelectorAll('.pc .tg').forEach(function(g){
+  var card=g.closest('.pc');
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    card.querySelectorAll('.pr [data-v]').forEach(function(p){p.hidden=p.dataset.v!==b.dataset.b});
+  });
+});
+</script>
+</body>
+</html>

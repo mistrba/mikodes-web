@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-p="chain" data-sheet="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIKODES Chain · How we protect money</title>
+<meta name="description" content="How Chain protects money: keys on the user device, signing protection, warnings, fees paid to you.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 106'%3E%3Cpolygon points='0,37 46,0 92,37 0,105' fill='%23F1F0FA'/%3E%3Cpolygon points='94,37 140,0 186,37 94,105' fill='%23F1F0FA'/%3E%3Cpolygon points='188,39 257,105 188,105' fill='%2300B8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../_kit/mk.css">
+<link rel="stylesheet" href="../_kit/mk5.css">
+<link rel="stylesheet" href="../_kit/mk6.css">
+<link rel="stylesheet" href="../_kit/mk7.css?v=11">
+<style>
+h1,h2,h3,.say{text-wrap:balance}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.x-sheet button:focus-visible{outline-color:var(--acc-deep)}
+.x-con button:focus-visible,.x-dark button:focus-visible,.x-code button:focus-visible{outline-color:var(--acc)}
+
+/* ---------- console extras ---------- */
+.x-con{--cols:1.5fr .6fr .9fr .9fr .9fr}
+.x-chart{position:relative;height:262px;margin-top:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--con-line);overflow:hidden}
+.x-chart canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x-chart .px{position:absolute;left:14px;top:10px;z-index:1;font:500 12px var(--sans);color:var(--con-mute)}
+.x-chart .px b{font:500 13px var(--mono);color:var(--ok);margin-left:8px}
+.x-con-main [data-pane]{margin-top:6px}
+.tk-sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);margin-top:12px}
+.tk-sw button{height:34px;border-radius:8px;font:500 13px var(--sans);color:var(--con-mute);cursor:pointer;transition:background .25s,color .25s}
+.tk-sw button:hover{color:var(--con-ink)}
+.tk-sw button.on.l{background:rgba(62,230,160,.18);color:var(--ok)}
+.tk-sw button.on.s{background:rgba(255,107,122,.18);color:var(--bad)}
+.tk-f{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 12px;margin-top:8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--con-line);color:var(--con-mute);font-size:13px}
+.tk-f b{font:500 13px var(--mono);color:var(--con-ink)}
+.tk-lv{display:flex;gap:6px;margin-top:8px}
+.tk-lv button{flex:1;height:32px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);color:var(--con-mute);font:500 12.5px var(--mono);cursor:pointer;transition:all .25s}
+.tk-lv button:hover{color:var(--con-ink)}
+.tk-lv button.on{color:var(--con-ink);border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.12)}
+.tk-fee{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45;color:var(--con-mute);background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.25)}
+.tk-fee b{font:500 13px var(--mono);color:var(--con-ink)}
+.x-con .x-card{margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--con-line);transition:border-color .5s,box-shadow .5s}
+.x-con .x-card.hit{border-color:var(--acc);box-shadow:0 0 40px rgba(var(--acc-rgb),.35)}
+.rc .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--con-line);font-size:13px;color:var(--con-mute)}
+.rc .r:first-of-type{margin-top:8px}
+.rc .r b{font:500 12.5px var(--mono);color:var(--con-ink)}
+.rc .r.t b{color:var(--ok)}
+.x-con-side .x-ni.on{background:rgba(255,255,255,.07)}
+@media (max-width:600px){.x-chart{height:210px}}
+
+/* stats word tile */
+.x-stat b.wd{font-size:clamp(34px,3.2vw,46px)}
+
+/* ---------- bento tweaks ---------- */
+.x-t .x-list b.run{color:var(--acc)}
+@media (max-width:900px){.x-t.half{grid-column:span 1}}
+
+/* ---------- code panes ---------- */
+.x-code pre[hidden]{display:none}
+.x-split .btns{flex-wrap:wrap}
+.x-sim{margin-top:18px;font:400 13px/1.45 var(--sans);color:var(--dim)}
+.x-sim b{color:var(--p-ink);font-weight:500}
+
+/* ---------- the trade flow tile (dark) ---------- */
+.x-x.c12.flow{padding:clamp(22px,2.6vw,34px)}
+.flow .fh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.flow .fh h3{font:500 clamp(24px,2.2vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.flow .fh .tag{margin-left:12px;vertical-align:middle}
+.dg svg{width:100%;height:auto;overflow:visible}
+.dg .m{display:none}
+.dg text{font-family:'JetBrains Mono',ui-monospace,monospace;fill:rgba(241,240,250,.8)}
+.dg .rg{fill:rgba(241,240,250,.02);stroke:rgba(241,240,250,.3);stroke-dasharray:5 5}
+.dg .rg.no{stroke:rgba(255,107,122,.5);fill:rgba(255,107,122,.04)}
+.dg .rl{font-size:12px;letter-spacing:.1em;fill:rgba(241,240,250,.55)}
+.dg .nd rect{fill:#14131b;stroke:rgba(241,240,250,.28);transition:stroke .3s,fill .3s}
+.dg .nd.hot rect{stroke:var(--acc);fill:rgba(var(--acc-rgb),.14)}
+.dg .nd text{font-size:13px}
+.dg .nd .sub{font-size:12px;fill:rgba(241,240,250,.55)}
+.dg .ln{fill:none;stroke:rgba(241,240,250,.35);stroke-width:1.4}
+.dg .ln.fee{stroke:var(--ok)}
+.dg .pk{fill:var(--acc)}.dg .pk.fee{fill:var(--ok)}
+.dg .lab{font-size:12px;fill:rgba(241,240,250,.6)}
+.dg .nb{font-size:12px;fill:#ff9aa5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 4px 0;font:400 13px var(--mono);color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.legend i.g{background:var(--ok)}
+.legend i.d{border-radius:2px;background:none;border:1px dashed rgba(241,240,250,.5);width:16px}
+.lc{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.lc li{display:grid;gap:4px;padding:12px 14px;border-radius:14px;border:1px solid rgba(241,240,250,.1);font-size:14px;line-height:1.35;color:var(--dim);transition:color .3s,background .3s,border-color .3s}
+.lc li b{font:500 12px var(--mono);color:var(--acc)}
+.lc li em{font:400 12px var(--mono);font-style:normal;color:var(--dim)}
+.lc li.on{color:var(--ink);background:rgba(var(--acc-rgb),.12);border-color:rgba(var(--acc-rgb),.5)}
+.rb{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);font:500 14px var(--sans);color:var(--mute);transition:border-color .3s,color .3s}
+.rb:hover{border-color:var(--acc);color:var(--ink)}
+@media (max-width:900px){.dg .d{display:none}.dg .m{display:block}.lc{grid-template-columns:1fr 1fr}.lc li{padding:10px 12px}}
+
+/* ---------- matrix on paper ---------- */
+.mega{font:600 clamp(48px,8.2vw,124px)/.94 var(--sans);letter-spacing:-.055em;color:var(--p-ink);margin:16px 0 20px;max-width:9em}
+.mega em{font-style:normal;color:var(--acc-deep)}
+.hold{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:clamp(28px,4vw,48px)}
+.hold th,.hold td{text-align:center;vertical-align:middle;padding:0}
+.hold thead th{padding:0 0 12px;font:500 15px var(--sans);color:var(--p-dim)}
+.hold thead th.zero{color:var(--p-ink);padding-top:14px}
+.hold th[scope=row]{text-align:left;padding:15px 12px 15px 0;font:500 clamp(18px,1.55vw,22px)/1.25 var(--sans);letter-spacing:-.02em;color:var(--p-ink)}
+.hold th[scope=row] small{display:block;margin-top:3px;font:400 14px/1.35 var(--sans);letter-spacing:0;color:var(--p-dim)}
+.hold td,.hold thead th:not(:first-child){width:clamp(76px,15vw,190px)}
+.hold .zero{background:rgba(14,15,13,.045)}
+.hold thead th.zero{border-radius:16px 16px 0 0}
+.hold tbody tr:last-child .zero{border-radius:0 0 16px 16px}
+.dot{display:inline-grid;place-items:center;width:clamp(30px,3vw,42px);height:clamp(30px,3vw,42px);border-radius:50%}
+.dot svg{width:56%;height:56%}
+.dot.y{background:var(--p-ink);color:#FFC24D;box-shadow:0 0 0 6px rgba(255,194,77,.5)}
+.dot.n{border:1.5px dashed rgba(14,15,13,.25)}
+.hold-note{margin-top:clamp(26px,3.4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:16px 50px}
+.hold-note p{font:400 clamp(18px,1.5vw,21px)/1.45 var(--sans);color:var(--p-ink)}
+.hold-note p+p{font-size:16px;color:var(--p-mute)}
+@media (max-width:700px){.hold-note{grid-template-columns:1fr}.hold-note p+p{display:none}.hold td,.hold thead th:not(:first-child){width:19vw}.hold th[scope=row] small{display:none}.hold th[scope=row]{padding:11px 6px 11px 0}}
+
+/* ---------- fee console ---------- */
+.fee-sec{margin-top:clamp(90px,10vw,150px)}
+.fee-con{margin-top:clamp(26px,3vw,40px);border-radius:22px;background:linear-gradient(180deg,#141519,#0C0D10 60%);border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 100px -50px rgba(14,15,13,.6);overflow:hidden;color:var(--con-ink)}
+.fee-con .fbar{display:flex;align-items:center;gap:12px;height:46px;padding:0 18px;border-bottom:1px solid var(--con-line);font:600 14px var(--sans)}
+.fee-con .fbar .env{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px;border-radius:7px;border:1px solid var(--con-line);font:400 12px var(--sans);color:var(--con-mute)}
+.fee-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,64px);padding:clamp(20px,3vw,34px) clamp(20px,3vw,34px) 6px}
+.cal-r label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:15px;color:var(--con-mute);margin-bottom:4px}
+.cal-r label b{font:500 18px var(--mono);color:var(--con-ink);letter-spacing:-.02em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(241,240,250,.18)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(241,240,250,.18)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--acc);border:4px solid #0f0f15;box-shadow:0 0 0 1px var(--acc)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:4px solid #0f0f15}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(var(--acc-rgb),.25)}
+.ticks{display:flex;justify-content:space-between;font:400 12px var(--mono);color:rgba(236,237,242,.5);margin-top:-4px}
+.ticks .cap-t{color:var(--acc)}
+.fee-out{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px clamp(20px,3vw,34px) 0;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--con-line)}
+.fee-out .tag{flex:none}
+.fee-out .eq{font:500 clamp(18px,2vw,26px)/1.3 var(--mono);letter-spacing:-.02em}
+.fee-fine{padding:14px clamp(20px,3vw,34px) clamp(18px,2.4vw,28px);font:400 13px/1.5 var(--sans);color:rgba(236,237,242,.58)}
+@media (max-width:760px){.fee-in{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- ways + faq on paper ---------- */
+.ways5{margin-top:clamp(90px,10vw,150px)}
+.ways5 .x-bento{margin-top:28px}
+.ways5 .x-t{min-height:300px}
+.ways5 .x-t .btn{margin-top:auto;align-self:flex-start}
+.ways5 .x-t h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
+.ways5 .x-t p{max-width:26em}
+.x-note{margin-top:22px;max-width:46em;font:400 15px/1.55 var(--sans);color:var(--p-mute)}
+.faq5{margin-top:clamp(90px,10vw,150px)}
+.faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px);align-items:start;border-bottom:1px solid var(--p-hair)}
+.faq details{border-top:1px solid var(--p-hair);border-bottom:0}
+.faq details:last-child{border-bottom:0}
+.faq summary{padding:20px 0;font:500 clamp(18px,1.4vw,21px)/1.3 var(--sans);transition:color .3s}
+.faq summary:hover{color:var(--acc-deep)}
+.faq summary::after{border-color:var(--p-hair);background:linear-gradient(var(--p-ink),var(--p-ink)) center/12px 1.5px no-repeat,linear-gradient(var(--p-ink),var(--p-ink)) center/1.5px 12px no-repeat}
+.faq .a{padding:0 10px 22px 0;font-size:17px}
+.faq-more{display:flex;justify-content:center;margin-top:28px}
+@media (max-width:800px){.faq{grid-template-columns:1fr}}
+
+/* ---------- length control ---------- */
+.x-say{margin:clamp(60px,7vw,100px) auto}
+.x-band{padding:clamp(70px,8vw,110px) 0}
+.x-sheet{padding-bottom:clamp(60px,6vw,90px)}
+.x-stats{margin-top:clamp(30px,3.4vw,46px)}
+.x-t{min-height:230px}
+.end{min-height:0;padding:80px var(--pad) 120px;gap:20px}
+.end .h1{font-size:clamp(56px,8vw,124px)}
+#shard-end{height:min(230px,26vh)}
+.x-split-wrap{margin-top:clamp(70px,8vw,110px)}
+@media (max-width:900px){
+  .x-say{margin:44px auto}
+  .x-band{padding:56px 0}
+  .x-sheet{padding-bottom:50px}
+  .x-x.win{min-height:380px}
+  .x-x.ph{min-height:300px}
+  .x-iso-l{grid-template-columns:1fr 1fr}
+  .end{padding:56px var(--pad) 120px}
+  .end .h1{font-size:clamp(52px,14vw,80px)}
+  .fee-sec,.ways5,.faq5{margin-top:56px}
+  .x-split-wrap{margin-top:50px}
+  .ways5 .x-t{min-height:0}
+  .x-frame .x-x.ic{padding:18px}
+  .x-frame .x-x.ic p{display:none}
+  .x-x.warm{min-height:210px}
+}
+
+/* ---------- length control 2 ---------- */
+.x-t{min-height:200px}
+.x-t.r2{min-height:0}
+.x-split-wrap{margin-top:clamp(56px,6vw,84px)}
+.fee-sec,.ways5,.faq5{margin-top:clamp(60px,6.5vw,96px)}
+.mega{font-size:clamp(48px,6.6vw,100px)}
+.ways5 .x-t{min-height:240px}
+.x-band{padding:clamp(56px,6vw,84px) 0}
+.x-x.win{min-height:340px}
+.x-x.hz,.x-x{min-height:250px}
+.lc{margin-top:12px}.lc li{padding:8px 12px;font-size:13.5px}
+.flow .fh{margin-bottom:8px}
+.x-iso{min-height:210px}.x-iso-v{height:200px}
+@media (max-width:900px){
+  .x-bento .x-t.half .x-mini{display:none}
+  .x-bento .x-t.half p{font-size:14px!important}
+  .x-bento .x-t{padding:18px}
+  .x-bento .x-t.w.c8 .x-trace{display:none}
+  .x-bento .x-t.r2 .x-mini .note{display:none}
+  .x-t h3{margin-top:12px}
+  .x-stats{grid-template-columns:1fr 1fr}
+  .x-stat{min-height:0;padding:16px;gap:10px}.x-stat b{font-size:36px}.x-stat.k p{font-size:17px!important}
+  .x-x.win .x-mph{height:200px}
+  .x-x.hz{min-height:210px}
+  .x-iso-v{height:170px}.x-iso{min-height:0}
+  .x-frame .x-x.ic{min-height:0}
+  .fnote{display:none}
+  .lc li{padding:8px 10px}
+  .flow .fh .tag{display:none}
+  .x-x.warm{min-height:0}
+  .x-split-wrap .x-bul{display:none}
+  .x-sim{margin-top:12px}
+  .ways5 .x-t p{font-size:14.5px!important}
+  .x-legend{gap:6px 14px}
+  .fee-fine{padding-top:8px}
+  .x-p{margin-top:10px}
+  .x-head{margin-bottom:24px}
+}
+/* ---------- length control 3 ---------- */
+.hold th[scope=row] small{display:none}
+.hold th[scope=row]{padding:12px 12px 12px 0}
+.x-shot{padding-bottom:clamp(50px,5.5vw,84px)}
+.x-band{padding:clamp(48px,5vw,70px) 0}
+.faq summary{padding:16px 0}
+.faq .a{padding-bottom:18px}
+.x-say{margin:clamp(46px,5.4vw,80px) auto}
+@media (max-width:900px){
+  .lc{display:none}
+  .x-stat.k span{display:none}
+  .x-shot{padding-bottom:40px}
+  .x-x.hz{min-height:180px}
+  .x-x.win .cap p{display:none}
+  .x-sheet{padding-top:48px}
+  .faq summary{padding:14px 0}
+}
+/* ---------- v7 (2026-12-08): the home's look. Light headings; graphite sheets when html[data-sheet=dark] ---------- */
+.mega{font-weight:300;letter-spacing:-.05em}
+.flow .fh h3{font-weight:400}
+.dg .nd rect{fill:#121214}
+input[type=range]::-webkit-slider-thumb{border-color:#0B0B0C}
+input[type=range]::-moz-range-thumb{border-color:#0B0B0C}
+html[data-sheet=dark] .hold .zero{background:rgba(244,244,245,.035)}
+html[data-sheet=dark] .dot.y{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 5px rgba(var(--acc-rgb),.16)}
+html[data-sheet=dark] .dot.n{border-color:rgba(244,244,245,.22)}
+html[data-sheet=dark] .fee-con{border-color:#2A2A2E;box-shadow:0 60px 100px -50px rgba(0,0,0,.8)}
+
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.sc{padding:clamp(20px,2.4vw,30px);border-radius:20px;border:1px solid var(--p-hair);background:rgba(244,244,245,.035)}
+.sc h3{font:500 clamp(22px,1.9vw,28px)/1.15 var(--sans);letter-spacing:-.03em;color:var(--p-ink)}
+.sc p{margin-top:10px;font:400 16px/1.5 var(--sans);color:var(--p-mute)}
+.sc p.b{font-size:18px;color:var(--p-ink)}
+.sc:first-child{grid-column:1/-1}
+@media(max-width:800px){.sg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><i></i><b></b></div>
+<div class="thumb" aria-hidden="true"><i></i></div>
+
+<!-- ===== top bar, as on the home: logo (left), platforms (centre), Ask and Get started (right) ===== -->
+<header class="nav">
+  <a class="logo" href="https://mikodes.com" data-cur="mikodes.com" aria-label="MIKODES home">MIKODES</a>
+  <nav class="nlinks" aria-label="Platforms">
+    <a href="../chain/index.html" aria-current="page"><i style="background:var(--gold)"></i>Chain</a>
+    <a href="../connect/index.html"><i style="background:var(--violet)"></i>Connect</a>
+    <a href="../agent/index.html"><i style="background:var(--cyan)"></i>Agent</a>
+  </nav>
+  <div class="nact">
+    <button class="nask" type="button" data-ask aria-expanded="false" aria-controls="ask">Ask</button>
+    <a class="ncta" href="install.html" data-roll>Get started</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero x-hero" id="top" aria-labelledby="h-hero">
+  <div class="hero-t">
+    <span class="x-op" aria-hidden="true">Chain</span>
+    <h1 class="h1" id="h-hero" data-split>How we protect money</h1>
+    <p class="lead">Short and plain.</p>
+    <div class="btns"><a class="btn solid" href="index.html#product" data-roll><span class="t">See it working</span></a><a class="btn line" href="compare.html" data-roll><span class="t">Chain vs. other options</span></a></div>
+  </div>
+  <div class="hero-a" aria-hidden="true">
+    <div id="shard-hero"></div>
+    <div class="fb-shard"><svg viewBox="-4 -4 100 113"><defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6A70"/><stop offset=".5" stop-color="#1C1C1F"/><stop offset="1" stop-color="#050506"/></linearGradient></defs><polygon points="0,37 46,0 92,37 0,105" fill="url(#fbg)" style="stroke:var(--acc);stroke-width:1.2;stroke-linejoin:round"/></svg></div>
+  </div>
+</section>
+<section class="x-sheet" aria-label="Security"><div class="x-wrap wide" id="protect">
+<h2 class="x-h2">Six things to know</h2>
+<div class="sg"><div class="sc"><h3>Keys stay with the user</h3><p class="b">Only the user holds the keys. Neither the operator nor MIKODES can access the funds.</p><p>Keys are made on the user's device and never leave it. Sign-in is a 12-word secret phrase plus fingerprint unlock.</p></div><div class="sc"><h3>Signing protection</h3><p class="b">Every transaction is simulated first.</p><p>Risky ones get a warning before the user signs.</p></div><div class="sc"><h3>Memecoins</h3><p class="b">Allowed, with a warning on unknown or suspicious tokens.</p><p>Tokens carry risk. Not investment advice.</p></div><div class="sc"><h3>Your fees go to you</h3><p class="b">Fees go straight to your own wallet.</p><p>MIKODES takes 0% of fees and never holds them.</p></div><div class="sc"><h3>Reviewed twice</h3><p class="b">Our own review, then an independent second AI review.</p><p>Both look at the code before a release.</p></div><div class="sc"><h3>Provided as is</h3><p class="b">The software is provided as is.</p><p>You run it on your own server, so you are responsible for that server and for what you tell your users.</p></div></div></div></section>
+<!-- ===== 5. DARK END ===== -->
+<section class="end" id="contact" aria-labelledby="h-end">
+  <div id="shard-end" aria-hidden="true"></div>
+  <h2 class="h1" id="h-end" data-split>Start with the demo.</h2>
+  <div class="btns" data-r style="justify-content:center">
+    <a class="btn solid" href="pricing.html" data-roll><span class="t">Get Chain</span></a>
+    <a class="btn line" href="index.html#product" data-roll><span class="t">See it working</span></a>
+  </div>
+  <a class="mail" href="mailto:mikodes.team@gmail.com" data-r>mikodes.team@gmail.com</a>
+</section>
+</main>
+
+<!-- ===== footer: same as mikodes.com ===== -->
+<footer>
+  <div>
+    <div class="flogo"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg>MIKODES</div>
+    <p style="margin-top:16px;max-width:340px">A software studio by Michal Štrba. Source-code products and three platforms: your own wallet, store and AI.</p>
+  </div>
+  <div><h4>Also by MIKODES</h4><ul>
+    <li><a href="https://store.mikodes.com">MIKODES Store</a></li>
+    <li><a href="https://store.mikodes.com/p/superwallet/">SUPER WALLET</a></li>
+    <li><a href="https://store.mikodes.com/p/kestrel/">Kestrel</a></li>
+    <li><a href="https://store.mikodes.com/p/kinetica/">Kinetica</a></li>
+    <li><a href="https://codecanyon.net/user/mikodes/portfolio" target="_blank" rel="noopener">30+ more on CodeCanyon</a></li></ul></div>
+  <div><h4>Studio</h4><ul>
+    <li><a href="../chain/index.html">Chain</a></li>
+    <li><a href="../connect/index.html">Connect</a></li>
+    <li><a href="../agent/index.html">Agent</a></li>
+    <li><a href="screens.html">Screens</a></li>
+    <li><a href="../dashboard/">MIKODES Dashboard</a></li>
+    <li><a href="compare.html">Chain vs. other options</a></li>
+    <li><a href="security.html">How we protect money</a></li>
+    <li><a href="waitlist.html">Join the waitlist</a></li>
+    <li><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></li>
+    <li><a href="https://mikodes.com/support">Support</a></li>
+    <li><a href="https://mikodes.com/terms">Terms</a></li>
+    <li><a href="https://mikodes.com/privacy">Privacy</a></li></ul></div>
+  <div class="legal"><span>© 2026 MIKODES</span><span>Claude and Claude Code are trademarks of Anthropic. MIKODES is not affiliated with Anthropic.</span></div>
+</footer>
+
+<!-- ===== dock, menu, ask ===== -->
+<nav class="dock" aria-label="Quick">
+  <a class="dk-i" href="#top" aria-label="Back to the top"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg></a>
+  <button class="dk-b" type="button" data-menu aria-expanded="false" aria-controls="mnav"><span class="mb"><i></i><i></i></span><span class="t">Menu</span></button>
+  <button class="dk-b" type="button" data-ask aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.4A8 8 0 1 1 21 12z"/></svg><span class="t">Ask</span></button>
+  <a class="dk-cta" href="install.html" data-roll><span class="t">Get started</span></a>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="index.html">Chain</a>
+  <a href="screens.html">Screens</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="install.html">Install guide</a>
+  <a href="compare.html">Chain vs. other options</a>
+  <a href="security.html">How we protect money</a>
+  <a href="waitlist.html">Join the waitlist</a>
+  <div class="sub"><a href="../connect/index.html">Connect</a><a href="../agent/index.html">Agent</a><a href="https://mikodes.com">mikodes.com</a><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></div>
+</div>
+<div class="ask" id="ask" role="dialog" aria-label="Ask Chain" data-mail="mikodes.team@gmail.com">
+  <div class="ask-h"><div><b>Ask Chain</b><small>Answers come only from this page.</small></div><button class="ask-x" type="button" aria-label="Close">✕</button></div>
+  <div class="ask-log" aria-live="polite"><div class="m r">Hi. Ask me anything about Chain, for example what it costs or who holds the keys.</div></div>
+  <div class="ask-sg"></div>
+  <form class="ask-f"><label class="sr" for="ask-in">Your question</label><input id="ask-in" type="text" placeholder="Type a question" autocomplete="off"><button type="submit">Ask</button></form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../_kit/mk.js?v=11" defer></script>
+<script src="../_kit/m-assets.js" defer></script>
+<script src="../_kit/shard.js?v=9" defer></script>
+<script src="../_kit/mk5.js" defer></script>
+<script src="../_kit/mk6.js" defer></script>
+<script src="../_kit/mk8.js" defer></script>
+<script src="../_kit/pricing.js" defer></script>
+</body>
+</html>

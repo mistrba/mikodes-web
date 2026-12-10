@@ -1,0 +1,60 @@
+{
+  "currency": "EUR",
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "price": 19.99,
+      "period": "month",
+      "lead": "",
+      "features": [
+        "Shop, stock, shipping, customers, marketing",
+        "AI support employee included",
+        "Updates while active"
+      ],
+      "cta": {
+        "label": "Choose Monthly",
+        "href": "mailto:mikodes.team@gmail.com?subject=Connect%20(Monthly)"
+      }
+    },
+    {
+      "id": "lifetime",
+      "name": "Lifetime",
+      "price": 2500,
+      "period": "once",
+      "lead": "",
+      "features": [
+        "One installation",
+        "AI support employee included",
+        "All updates"
+      ],
+      "cta": {
+        "label": "Choose Lifetime",
+        "href": "mailto:mikodes.team@gmail.com?subject=Connect%20(Lifetime)"
+      },
+      "featured": true
+    }
+  ],
+  "example": {
+    "title": "One month, example",
+    "rows": [
+      [
+        "Connect, Monthly",
+        "€19.99"
+      ],
+      [
+        "Your Claude plan (optional)",
+        "about €22"
+      ],
+      [
+        "Your server",
+        "about €10–25"
+      ],
+      [
+        "Total",
+        "about €52–67"
+      ]
+    ],
+    "note": ""
+  }
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-p="connect" data-sheet="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIKODES Connect · Install guide</title>
+<meta name="description" content="How to install MIKODES Connect on your own server.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 258 106'%3E%3Cpolygon points='0,37 46,0 92,37 0,105' fill='%23F1F0FA'/%3E%3Cpolygon points='94,37 140,0 186,37 94,105' fill='%23F1F0FA'/%3E%3Cpolygon points='188,39 257,105 188,105' fill='%2300B8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../_kit/mk.css">
+<link rel="stylesheet" href="../_kit/mk5.css">
+<link rel="stylesheet" href="../_kit/mk6.css">
+<link rel="stylesheet" href="../_kit/mk7.css?v=11">
+<style>
+/* ===== Connect v5 page CSS (kit: mk.css + mk5.css). Violet accent. ===== */
+.x-sheet .head,.x-band .head{margin-bottom:0}
+.x-h2,.h2,.h1{text-wrap:balance}
+.x-tile-tx{display:grid;gap:0}
+.x-t.half{grid-column:span 4}
+/* console additions */
+.x-ni[data-view]{cursor:pointer}
+.x-tabs.hide{visibility:hidden}
+.x-tr.th{pointer-events:none}
+.x-tbl{min-height:262px}
+.x-card.done{border-color:rgba(62,230,160,.35)}
+.x-card .res{margin-top:10px;font-size:12.5px;color:var(--ok);display:none}
+.x-card.done .res{display:block}
+.x-card.done .x-acts,.x-card.done .x-diff{display:none}
+.x-lg{margin-top:8px;display:grid;gap:5px;font:400 12.5px/1.45 var(--mono);color:var(--con-mute)}
+.x-lg div b{color:var(--acc);font-weight:500;margin-right:8px}
+.x-pill-k{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(var(--acc-rgb),.16);color:var(--acc);font-size:12px}
+/* chips in tiles */
+.x-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.x-chips span{padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--p-hair);font:500 13px var(--sans);color:var(--p-ink)}
+.x-chips span.v{background:rgba(var(--acc-rgb),.18);border-color:transparent;color:var(--acc-deep)}
+.x-t.k .x-chips span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:#F1F0FA}
+.x-av{display:flex}
+.x-av span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 15px var(--sans);color:#120a2c;border:3px solid #111214;margin-left:-8px}
+.x-av span:first-child{margin-left:0}
+.x-t.a .x-big2{font:600 clamp(30px,3vw,46px)/1.05 var(--sans);letter-spacing:-.04em;max-width:14em}
+/* band: phone storefront + order flow tile */
+.sfm{display:grid;gap:8px}
+.sfm .bag{height:76px;border-radius:12px;background:#E9D5B7;display:grid;place-items:center}
+.sfm .bag svg{width:56px;height:56px;fill:none;stroke:#1b1a22;stroke-width:3;stroke-linejoin:round}
+.sfm b{font:500 14px var(--sans)}
+.sfm .v{display:flex;gap:5px;flex-wrap:wrap}
+.sfm .v span{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.sfm .v span.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.sfm .btn2{height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:500 13px var(--sans)}
+.flowt{display:grid;gap:18px;min-height:0}
+.of-bd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.of-bd span:last-child{color:var(--acc)}
+.of-bx{position:relative;border:1px dashed rgba(241,240,250,.3);border-radius:22px;padding:22px 18px 18px;display:grid;gap:18px}
+.of-n{list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.of-n::before{content:"";position:absolute;left:10%;right:10%;top:22px;border-top:1px dashed rgba(241,240,250,.3)}
+.of-n li{position:relative;z-index:1}
+.of-n button{width:100%;display:grid;justify-items:center;gap:6px;padding:0;color:var(--mute);text-align:center;transition:color .3s}
+.of-n button i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0F0F13;border:1px solid rgba(241,240,250,.2);font:500 13px var(--mono);font-style:normal;transition:all .4s}
+.of-n button b{font:500 15px var(--sans);color:var(--ink)}
+.of-n button small{font:400 12.5px var(--mono);color:var(--dim)}
+.of-n li.on button i{background:rgba(var(--acc-rgb),.22);border-color:var(--acc);color:var(--acc);box-shadow:0 0 30px -4px rgba(var(--acc-rgb),.7)}
+.of-n li.done button i{border-color:rgba(var(--acc-rgb),.6);color:var(--acc)}
+.of-pk{position:absolute;top:22px;left:10%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--acc);box-shadow:0 0 22px var(--acc);z-index:2;transition:left .7s var(--out);display:grid;place-items:center;pointer-events:none}
+.of-ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.of-now{font:300 clamp(22px,2.1vw,30px)/1.18 var(--sans);letter-spacing:-.025em;color:var(--ink);min-height:2.4em}
+.of-lg{display:grid;gap:3px;font:400 13px/1.5 var(--mono);color:var(--dim)}
+.of-lg div{opacity:.28;transition:opacity .4s}
+.of-lg div.on{opacity:1;color:var(--ink)}
+.of-lg b{color:var(--acc);font-weight:500}
+.of-ctl{display:flex;gap:10px;align-items:center;margin-top:12px}
+.of-ctl .x-b{flex:none;padding:0 16px;height:34px}
+.of-ctl .tag{margin-left:auto}
+/* ways + faq on paper */
+.x-t .btn{margin-top:auto;align-self:flex-start}
+.x-t .btn.line{border-color:rgba(14,15,13,.3)}
+.faq.two{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start;border-bottom:1px solid var(--hair)}
+.faq.two details{border-top:1px solid var(--hair)}
+.faq.two details:last-child{border-bottom:0}
+.faq.two .more{display:contents}
+.faq.two summary{padding:18px 0;font-size:clamp(18px,1.4vw,22px)}
+.faq.two summary::after{border-color:var(--p-hair);background:linear-gradient(var(--p-ink),var(--p-ink)) center/12px 1.5px no-repeat,linear-gradient(var(--p-ink),var(--p-ink)) center/1.5px 12px no-repeat}
+.faq.two .a{padding:0 20px 20px 0;font-size:16.5px;color:var(--p-mute)}
+.faq-btn{display:flex;justify-content:center;margin-top:22px}
+.end{min-height:70vh;padding:80px var(--pad) 120px;gap:20px}
+.end .h1{font-size:clamp(56px,8vw,112px)}
+.endlinks{font:400 15px var(--sans);color:var(--mute)}.endlinks a{text-decoration:underline;text-underline-offset:3px}
+
+.x-sheet.s2{margin-top:clamp(20px,3vw,40px)}
+.x-shot{margin-top:calc(-1*clamp(60px,6vw,90px))}
+.x-sheet.s2{padding:clamp(70px,8vw,110px) 0}
+.s2 .x-bento{margin-top:clamp(50px,6vw,80px)}
+.faqh{margin-top:clamp(60px,7vw,100px)}
+@media (max-width:1060px){.x-t.half{grid-column:span 6}}
+@media (max-width:900px){
+  .faq.two{grid-template-columns:1fr}
+  .of-n{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .of-n button small{display:none}
+  .of-n button b{font-size:13px}
+  .of-n button i{width:36px;height:36px}
+  .of-n::before,.of-pk{top:18px}
+  .of-ft{grid-template-columns:1fr}
+  .of-bx{padding:16px 10px 14px}
+  .x-x.warm{min-height:200px}
+  .x-t.half{grid-column:1/-1}
+  .x-sheet{padding:70px 0}
+  .x-say{margin:60px auto}
+}
+@media (max-width:900px){
+  .x-x.hz,.x-iso-l,.x-t .x-trace,.x-con-aside .x-card:last-child{display:none}
+  .x-x.ic{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+  .x-x.ic p{display:none}
+  .x-x.ic .x-gi{width:44px;height:44px;flex:none}
+  .x-x.ic h3{margin:0}
+  .x-t.w.c8{min-height:0}
+  .x-iso{min-height:0}.x-iso-v{height:170px}
+  
+  .x-t{padding:20px}
+  .x-stat{min-height:110px;padding:18px}
+}
+/* v5.1: CONNECT is a long word; keep it clear of the phone */
+.x-x.win .x-chrome{font-size:clamp(52px,6.2vw,108px)}
+/* ---------- v7 (2026-12-08): the home's look. Light headings; graphite sheets when html[data-sheet=dark] ---------- */
+.x-t.a .x-big2{font-weight:300;letter-spacing:-.045em}
+html[data-sheet=dark] .x-t .btn.line{border-color:rgba(244,244,245,.4)}
+
+.sub-hero{min-height:62vh}
+.sub-hero .h1{font-size:clamp(56px,8vw,120px)}
+.pg{padding:clamp(60px,7vw,100px) 0}
+
+.st-l{display:grid;gap:clamp(18px,2.4vw,30px);list-style:none;padding:0;margin:0;counter-reset:s}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(22px,2.6vw,36px);border-radius:28px;border:1px solid var(--p-hair);background:var(--card)}
+.st-n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:500 15px var(--mono);margin-bottom:14px}
+.st h3{font:300 clamp(26px,2.6vw,38px)/1.1 var(--sans);letter-spacing:-.03em;margin:0 0 8px}
+.st p{margin:0;font:400 17px/1.5 var(--sans);color:var(--p-mute)}
+.st-m{background:#0E0F11;color:#E6E7EC;border-radius:20px;padding:20px;display:grid;gap:12px;font:400 14.5px/1.4 var(--sans);box-shadow:0 40px 80px -46px rgba(0,0,0,.7);min-width:0}
+.st-m .tg{font:400 12px var(--mono);color:rgba(230,231,236,.55);display:flex;justify-content:space-between}
+.st-m .rw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.st-m .rw::before{content:"✓";color:#3EE6A0;font-weight:600}
+.st-m .rw.w::before{content:"…";color:#FFC24D}
+.st-m .rw b{margin-left:auto;font-weight:400;color:rgba(230,231,236,.6);font-size:13px}
+.st-m .ch{display:flex;flex-wrap:wrap;gap:8px}
+.st-m .ch span{padding:6px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18)}
+.st-m .ch span.v{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.st-m .bt{display:flex;gap:10px}
+.st-m .bt span{height:38px;padding:0 18px;border-radius:99px;display:grid;place-items:center;font-weight:500;border:1px solid rgba(255,255,255,.25)}
+.st-m .bt span.y{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.st-m .stq{border:1px solid rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.08);border-radius:14px;padding:14px;display:grid;gap:10px}
+.prev-note{padding:14px 18px;border:1px dashed rgba(255,194,77,.5);border-radius:14px;color:#FFC24D;font:400 15px/1.5 var(--sans);margin-bottom:26px}
+.gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.gk div{padding:22px;border-radius:22px;border:1px solid var(--p-hair);background:var(--card)}
+.gk h3{margin:0 0 6px;font:500 19px var(--sans)}.gk p{margin:0;font:400 15.5px/1.45 var(--sans);color:var(--p-mute)}
+@media (max-width:900px){.st{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><i></i><b></b></div>
+<div class="thumb" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="logo" href="https://mikodes.com" data-cur="mikodes.com" aria-label="MIKODES home">MIKODES</a>
+  <nav class="nlinks" aria-label="Platforms">
+    <a href="../chain/index.html"><i style="background:var(--gold)"></i>Chain</a>
+    <a href="../connect/index.html" aria-current="true"><i style="background:var(--violet)"></i>Connect</a>
+    <a href="../agent/index.html"><i style="background:var(--cyan)"></i>Agent</a>
+  </nav>
+  <div class="nact">
+    <a class="nask" href="screens.html">Screens</a>
+    <button class="nask" type="button" data-ask aria-expanded="false" aria-controls="ask">Ask</button>
+    <a class="ncta" href="pricing.html" data-roll>Get started</a>
+  </div>
+</header>
+
+<main id="main">
+
+<main id="main">
+<section class="hero x-hero sub-hero" id="top" aria-labelledby="h-hero">
+  <div class="hero-t">
+    <span class="x-op" aria-hidden="true">Install</span>
+        <h1 class="h1" id="h-hero" data-split>Install Connect on your own server</h1>
+  </div>
+  <div class="hero-a" aria-hidden="true"><div id="shard-hero"></div></div>
+</section>
+
+<section class="x-sheet pg" aria-label="Install steps"><div class="x-wrap">
+<ol class="st-l">
+<li class="st" data-r><div><span class="st-n">1</span><h3>See what you need</h3></div><div class="st-m" aria-hidden="true"><div class="tg"><span>Checklist</span><span>Sample</span></div><div class="rw">Your own Claude plan</div></div></li>
+<li class="st" data-r><div><span class="st-n">2</span><h3>Optional: connect your Claude</h3></div><div class="st-m" aria-hidden="true"><div class="tg"><span>Your Claude</span><span>Sample</span></div><div class="rw">Connect code</div><div class="ch"><span class="v">Connected</span></div></div></li>
+<li class="st" data-r><div><span class="st-n">3</span><h3>Install it with the guide</h3></div><div class="st-m" aria-hidden="true"><div class="tg"><span>Your accounts</span><span>Sample</span></div><div class="rw">Shop<b>installed</b></div><div class="rw w">Marketing<b>installing</b></div></div></li>
+<li class="st" data-r><div><span class="st-n">4</span><h3>You approve going live</h3></div><div class="st-m" aria-hidden="true"><div class="tg"><span>Waiting for you</span><span>Sample</span></div><div class="stq"><b>Put your shop online?</b><div class="bt"><span class="y">Approve</span><span>Not yet</span></div></div></div></li>
+<li class="st" data-r><div><span class="st-n">5</span><h3>Change it by asking</h3></div><div class="st-m" aria-hidden="true"><div class="tg"><span>Ask your Claude</span><span>Sample</span></div><div class="ch"><span class="v">Add a loyalty discount</span></div><div class="rw">Repeat buyers now get 10% off</div></div></li>
+</ol>
+</div></section>
+<!-- ===== 5. END ===== -->
+<section class="end" id="contact" aria-labelledby="h-end">
+  <div id="shard-end" aria-hidden="true"></div>
+  <h2 class="h1" id="h-end" data-split>Your store. Your sales. Your AI employee.</h2>
+    <div class="btns" data-r style="justify-content:center">
+    <a class="btn solid" href="index.html#product" data-roll><span class="t">See it working</span></a>
+    <a class="btn line" href="pricing.html" data-roll><span class="t">Get Connect</span></a>
+  </div>
+  <a class="mail" href="mailto:mikodes.team@gmail.com" data-r>mikodes.team@gmail.com</a>
+  <p class="endlinks" data-r><a href="pricing.html">Pricing</a> · <a href="install.html">Install guide</a></p>
+</section>
+</main>
+
+<!-- ===== footer: same as mikodes.com ===== -->
+<footer>
+  <div>
+    <div class="flogo"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg>MIKODES</div>
+    <p style="margin-top:16px;max-width:340px">A software studio by Michal Štrba. Source-code products and three platforms: your own wallet, store and AI.</p>
+  </div>
+  <div><h4>Also by MIKODES</h4><ul>
+    <li><a href="https://store.mikodes.com">MIKODES Store</a></li>
+    <li><a href="https://store.mikodes.com/p/superwallet/">SUPER WALLET</a></li>
+    <li><a href="https://store.mikodes.com/p/kestrel/">Kestrel</a></li>
+    <li><a href="https://store.mikodes.com/p/kinetica/">Kinetica</a></li>
+    <li><a href="https://codecanyon.net/user/mikodes/portfolio" target="_blank" rel="noopener">30+ more on CodeCanyon</a></li></ul></div>
+  <div><h4>Studio</h4><ul>
+    <li><a href="../chain/index.html">Chain</a></li>
+    <li><a href="../connect/index.html">Connect</a></li>
+    <li><a href="../connect/screens.html">Connect screens</a></li>
+    <li><a href="../connect/ai-employee.html">Connect AI employee</a></li>
+    <li><a href="../agent/index.html">Agent</a></li>
+    <li><a href="../dashboard/">MIKODES Dashboard</a></li>
+    <li><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></li>
+    <li><a href="https://mikodes.com/support">Support</a></li>
+    <li><a href="https://mikodes.com/terms">Terms</a></li>
+    <li><a href="https://mikodes.com/privacy">Privacy</a></li></ul></div>
+  <div class="legal"><span>© 2026 MIKODES</span><span>Claude and Claude Code are trademarks of Anthropic. MIKODES is not affiliated with Anthropic.</span></div>
+</footer>
+
+<!-- ===== dock, menu, ask ===== -->
+<nav class="dock" aria-label="Quick">
+  <a class="dk-i" href="#top" aria-label="Back to the top"><svg viewBox="0 0 258 106" aria-hidden="true"><polygon points="0,37 46,0 92,37 0,105" fill="#F1F0FA"/><polygon points="94,37 140,0 186,37 94,105" fill="#F1F0FA"/><polygon points="188,39 257,105 188,105" fill="#00B8FF"/></svg></a>
+  <button class="dk-b" type="button" data-menu aria-expanded="false" aria-controls="mnav"><span class="mb"><i></i><i></i></span><span class="t">Menu</span></button>
+  <button class="dk-b" type="button" data-ask aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.4A8 8 0 1 1 21 12z"/></svg><span class="t">Ask</span></button>
+  <a class="dk-cta" href="pricing.html" data-roll><span class="t">Get started</span></a>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="#top">Connect</a>
+  <a href="#product">Shop Admin</a>
+  <a href="#inside">What's inside</a>
+  <a href="#how">Tell your Claude</a>
+  <a href="#flow">How an order flows</a>
+  <a href="#faq">Questions</a>
+  <a href="screens.html">Screens</a>
+  <a href="ai-employee.html">AI employee</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="install.html">Install guide</a>
+  <div class="sub"><a href="../chain/index.html">Chain</a><a href="../agent/index.html">Agent</a><a href="https://mikodes.com">mikodes.com</a><a href="mailto:mikodes.team@gmail.com">mikodes.team@gmail.com</a></div>
+</div>
+<div class="ask" id="ask" role="dialog" aria-label="Ask Connect" data-mail="mikodes.team@gmail.com">
+  <div class="ask-h"><div><b>Ask Connect</b><small>Answers come only from this page.</small></div><button class="ask-x" type="button" aria-label="Close">✕</button></div>
+  <div class="ask-log" aria-live="polite"><div class="m r">Hi. Ask me anything about Connect, for example what it costs or how it gets installed.</div></div>
+  <div class="ask-sg"></div>
+  <form class="ask-f"><label class="sr" for="ask-in">Your question</label><input id="ask-in" type="text" placeholder="Type a question" autocomplete="off"><button type="submit">Ask</button></form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../_kit/mk.js?v=11" defer></script>
+<script src="../_kit/m-assets.js" defer></script>
+<script src="../_kit/shard.js?v=9" defer></script>
+<script src="../_kit/mk5.js" defer></script>
+<script src="../_kit/mk6.js" defer></script>
+<script src="../_kit/mk8.js" defer></script>
+</body>
+</html>
